@@ -1,0 +1,70 @@
+# Git files
+.git
+.gitignore
+
+# IDE files
+.idea/
+*.iml
+*.iws
+*.ipr
+.project
+.classpath
+.settings/
+.vscode/
+
+# Build artifacts
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+*.ear
+
+# Test reports
+**/target/surefire-reports/
+**/target/failsafe-reports/
+**/target/site/
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Documentation
+*.md
+!README.md
+
+# CI/CD files
+.github/
+Jenkinsfile
+
+# Docker files (avoid recursive builds)
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Development files
+scripts/local-dev.sh
+mock/local-test-data/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*~
+
+# Maven wrapper (will be in the image)
+.mvn/wrapper/maven-wrapper.jar
+
+# Performance test results
+jmh-result.json
+benchmark-results/
+
+# Local environment files
+.env
+.env.local
+docker-compose.override.yml

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+    <!-- Exclude generated protobuf classes -->
+    <Match>
+        <Package name="com.fulcrum.proto"/>
+    </Match>
+    
+    <!-- Exclude test classes from analysis -->
+    <Match>
+        <Class name="~.*Test$"/>
+    </Match>
+    <Match>
+        <Class name="~.*Tests$"/>
+    </Match>
+    <Match>
+        <Class name="~.*TestCase$"/>
+    </Match>
+    
+    <!-- Exclude benchmark classes -->
+    <Match>
+        <Class name="~.*Benchmark$"/>
+    </Match>
+    
+    <!-- Exclude specific warnings -->
+    
+    <!-- Ignore "May expose internal representation" for DTOs -->
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+        <Or>
+            <Class name="com.fulcrum.parser.storage.StorageResult"/>
+            <Class name="com.fulcrum.parser.document.ParsingResult"/>
+        </Or>
+    </Match>
+    
+    <!-- Ignore "Synchronization on concurrent collection" for thread-safe operations -->
+    <Match>
+        <Bug pattern="JLM_JSR166_UTILCONCURRENT_MONITORENTER"/>
+        <Class name="com.fulcrum.parser.executor.ParsingExecutorService"/>
+    </Match>
+    
+    <!-- Ignore potential null pointer in error handling paths -->
+    <Match>
+        <Bug pattern="NP_NULL_ON_SOME_PATH"/>
+        <Method name="processJobAsync"/>
+        <Class name="com.fulcrum.parser.grpc.ParserServiceImpl"/>
+    </Match>
+    
+    <!-- Ignore "Method may fail to close stream" for try-with-resources -->
+    <Match>
+        <Bug pattern="OS_OPEN_STREAM"/>
+        <Or>
+            <Class name="com.fulcrum.parser.document.PdfDocumentParser"/>
+            <Class name="com.fulcrum.parser.document.WordDocumentParser"/>
+        </Or>
+    </Match>
+</FindBugsFilter>
