@@ -27,6 +27,17 @@ grpc:
     in-process-name: fulcrum-parser
     security:
       enabled: false
+  
+  # gRPC Interceptor configuration
+  interceptor:
+    metrics:
+      enabled: true  # Enable metrics collection
+    log:
+      request-body: true  # Log request bodies
+      response-body: true  # Log response bodies
+      headers: false  # Log headers (set to true for debugging)
+    tracing:
+      enabled: true  # Enable distributed tracing
 
 # AWS Configuration
 #aws:
