@@ -18,7 +18,7 @@ public final class InterceptorUtils {
 
     public static String getOrGenerateTraceId(Metadata headers) {
         String traceId = headers.get(GRPC_TRACE_ID_KEY);
-        if (traceId == null || traceId.trim().isEmpty()) {
+        if (traceId == null || traceId.isBlank()) {
             traceId = generateTraceId();
         }
         return traceId;

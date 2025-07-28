@@ -48,11 +48,6 @@ buildNumber.properties
 # macOS
 .DS_Store
 
-# Spring Boot
-application-local.yml
-application-*.yml
-!application.yml
-
 # Logs
 logs/
 

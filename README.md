@@ -37,6 +37,14 @@ docker-compose down
 grpcurl -plaintext localhost:9090 list
 ```
 
+```bash
+grpcurl -plaintext \
+  -proto parser.proto \
+  -import-path ./src/main/proto/ \
+  -d '{"jobId": "test-123"}' \
+  localhost:9090 \
+  com.company.fulcrum.proto.parser.ParserService/ProcessJob
+```
 ## Endpoints
 
 - HTTP REST: http://localhost:8080
@@ -44,4 +52,9 @@ grpcurl -plaintext localhost:9090 list
 - Health: http://localhost:8080/actuator/health
 - Metrics: http://localhost:8080/actuator/metrics
 
+## Formatting
 
+```bash
+brew install google-java-format
+
+```

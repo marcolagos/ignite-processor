@@ -6,6 +6,7 @@ import net.devh.boot.grpc.server.interceptor.GrpcGlobalServerInterceptor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 
 import static com.fulcrum.parser.util.GrpcConstants.*;
 
@@ -13,6 +14,7 @@ import static com.fulcrum.parser.util.GrpcConstants.*;
  * Global gRPC server interceptor for logging incoming gRPC calls
  */
 @GrpcGlobalServerInterceptor
+@ConditionalOnProperty(value = "grpc.interceptor.log.enabled", havingValue = "true", matchIfMissing = true)
 public class LoggingInterceptor implements ServerInterceptor {
 
     private static final Logger log = LoggerFactory.getLogger(LoggingInterceptor.class);
@@ -32,13 +34,15 @@ public class LoggingInterceptor implements ServerInterceptor {
         String serviceName = MDC.get(MDC_SERVICE);
         String methodName = MDC.get(MDC_METHOD);
 
-        log.info("gRPC request STARTED: service={}, method={}, trace_id={}, span_id={}, user_id={}, team_id={}, headers={}",
-                serviceName,
-                methodName,
-                traceId, spanId,
-                userId != null ? userId : UNKNOWN_USER,
-                teamId != null ? teamId : UNKNOWN_TEAM,
-                headers);
+        if (log.isInfoEnabled()) {
+            log.info("gRPC request STARTED: service={}, method={}, trace_id={}, span_id={}, user_id={}, team_id={}, headers={}",
+                    serviceName,
+                    methodName,
+                    traceId, spanId,
+                    userId != null ? userId : UNKNOWN_USER,
+                    teamId != null ? teamId : UNKNOWN_TEAM,
+                    headers);
+        }
 
         ServerCall<ReqT, RespT> wrappedCall = new ForwardingServerCall.SimpleForwardingServerCall<>(call) {
             @Override
@@ -47,11 +51,15 @@ public class LoggingInterceptor implements ServerInterceptor {
                 String duration = InterceptorUtils.formatDuration(startTime, endTime);
 
                 if (status.isOk()) {
-                    log.info("gRPC request completed: method={}, trace_id={}, span_id={}, status={}, duration={}",
-                            methodName, traceId, spanId, status.getCode(), duration);
+                    if (log.isInfoEnabled()) {
+                        log.info("gRPC request completed: method={}, trace_id={}, span_id={}, status={}, duration={}",
+                                methodName, traceId, spanId, status.getCode(), duration);
+                    }
                 } else {
-                    log.error("gRPC request failed: method={}, trace_id={}, span_id={}, status={}, description={}, duration={}",
-                            methodName, traceId, spanId, status.getCode(), status.getDescription(), duration);
+                    if (log.isErrorEnabled()) {
+                        log.error("gRPC request failed: method={}, trace_id={}, span_id={}, status={}, description={}, duration={}",
+                                methodName, traceId, spanId, status.getCode(), status.getDescription(), duration);
+                    }
                 }
                 super.close(status, trailers);
             }

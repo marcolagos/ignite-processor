@@ -2,6 +2,27 @@ spring:
   application:
     name: fulcrum-parser
 
+server:
+  port: 8080
+  shutdown: graceful
+
+grpc:
+  server:
+    port: 9090
+    in-process-name: fulcrum-parser
+    security:
+      enabled: false
+
+logging:
+  level:
+    root: INFO
+    com.fulcrum.parser: DEBUG
+    com.fulcrum.parser.interceptor.LoggingInterceptor: INFO
+
+interceptor:
+  log:
+    enabled: true
+
   # Spring Boot Actuator configuration
 #  actuator:
 #    endpoints:
@@ -14,30 +35,6 @@ spring:
 #      export:
 #        prometheus:
 #          enabled: true
-
-# Server configuration
-server:
-  port: 8080
-  shutdown: graceful
-
-# gRPC Server configuration
-grpc:
-  server:
-    port: 9090
-    in-process-name: fulcrum-parser
-    security:
-      enabled: false
-  
-  # gRPC Interceptor configuration
-  interceptor:
-    metrics:
-      enabled: true  # Enable metrics collection
-    log:
-      request-body: true  # Log request bodies
-      response-body: true  # Log response bodies
-      headers: false  # Log headers (set to true for debugging)
-    tracing:
-      enabled: true  # Enable distributed tracing
 
 # AWS Configuration
 #aws:

@@ -74,7 +74,6 @@ public class TracingInterceptor implements ServerInterceptor {
             @Override
             public void onCancel() {
                 traceContext.applyToMdc();
-                log.debug("Request cancelled trace_id={} span_id={}", traceId, spanId);
                 super.onCancel();
             }
 
@@ -82,7 +81,6 @@ public class TracingInterceptor implements ServerInterceptor {
             public void onComplete() {
                 try {
                     traceContext.applyToMdc();
-                    log.debug("Request complete trace_id={} span_id={}", traceId, spanId);
                     super.onComplete();
                 } finally {
                     MDC.clear();

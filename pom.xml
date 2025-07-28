@@ -24,37 +24,36 @@
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        
+
         <!-- Spring Boot and Cloud versions -->
         <spring-cloud.version>2023.0.3</spring-cloud.version>
-        
+
         <!-- gRPC and Protobuf versions -->
         <grpc.version>1.68.1</grpc.version>
         <grpc-spring-boot-starter.version>3.1.0.RELEASE</grpc-spring-boot-starter.version>
         <protobuf.version>4.28.3</protobuf.version>
-        
+
         <!-- AWS SDK version -->
         <aws-sdk.version>2.29.22</aws-sdk.version>
-        
+
         <!-- Document processing versions -->
         <tika.version>3.2.1</tika.version>
-        
+
         <!-- Fulcrum Proto dependency placeholder -->
         <fulcrum-proto.version>1.0.1</fulcrum-proto.version>
-        
+
         <!-- Testing versions -->
         <testcontainers.version>1.20.4</testcontainers.version>
         <assertj.version>3.26.3</assertj.version>
         <wiremock.version>3.9.2</wiremock.version>
         <jmh.version>1.37</jmh.version>
-        
+
         <!-- Static analysis versions -->
         <spotbugs.version>4.8.6</spotbugs.version>
         <spotbugs-maven-plugin.version>4.8.6.4</spotbugs-maven-plugin.version>
-        <checkstyle.version>10.20.1</checkstyle.version>
         <pmd.version>7.8.0</pmd.version>
         <jacoco.version>0.8.12</jacoco.version>
-        
+
         <!-- Logging -->
         <logstash-logback-encoder.version>8.0</logstash-logback-encoder.version>
     </properties>
@@ -133,7 +132,7 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-            
+
             <dependency>
                 <groupId>org.assertj</groupId>
                 <artifactId>assertj-core</artifactId>
@@ -147,21 +146,21 @@
                 <version>3.9.2</version>
                 <scope>test</scope>
             </dependency>
-            
+
             <dependency>
                 <groupId>org.openjdk.jmh</groupId>
                 <artifactId>jmh-core</artifactId>
                 <version>${jmh.version}</version>
                 <scope>test</scope>
             </dependency>
-            
+
             <dependency>
                 <groupId>org.openjdk.jmh</groupId>
                 <artifactId>jmh-generator-annprocess</artifactId>
                 <version>${jmh.version}</version>
                 <scope>test</scope>
             </dependency>
-            
+
             <!-- Logging enhancement -->
             <dependency>
                 <groupId>net.logstash.logback</groupId>
@@ -184,7 +183,7 @@
                 <enabled>false</enabled>
             </snapshots>
         </repository>
-        
+
         <!-- GitHub Packages for fulcrum-proto -->
         <repository>
             <id>github</id>
@@ -213,7 +212,7 @@
                     <groupId>org.springframework.boot</groupId>
                     <artifactId>spring-boot-maven-plugin</artifactId>
                 </plugin>
-                
+
                 <!-- Maven Enforcer Plugin to ensure Java 21 -->
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -229,14 +228,15 @@
                                 <rules>
                                     <requireJavaVersion>
                                         <version>[21,22)</version>
-                                        <message>This project requires Java 21. You are using Java ${java.version}</message>
+                                        <message>This project requires Java 21. You are using Java ${java.version}
+                                        </message>
                                     </requireJavaVersion>
                                 </rules>
                             </configuration>
                         </execution>
                     </executions>
                 </plugin>
-                
+
                 <!-- JaCoCo for code coverage -->
                 <plugin>
                     <groupId>org.jacoco</groupId>
@@ -277,7 +277,7 @@
                         </execution>
                     </executions>
                 </plugin>
-                
+
                 <!-- SpotBugs -->
                 <plugin>
                     <groupId>com.github.spotbugs</groupId>
@@ -296,36 +296,6 @@
                             </goals>
                         </execution>
                     </executions>
-                </plugin>
-                
-                <!-- Checkstyle -->
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-checkstyle-plugin</artifactId>
-                    <version>3.5.0</version>
-                    <configuration>
-                        <!-- Use built-in Google Checkstyle rules -->
-                        <configLocation>google_checks.xml</configLocation>
-                        <consoleOutput>true</consoleOutput>
-                        <failsOnError>true</failsOnError>
-                        <linkXRef>false</linkXRef>
-                    </configuration>
-                    <executions>
-                        <execution>
-                            <id>validate</id>
-                            <phase>validate</phase>
-                            <goals>
-                                <goal>check</goal>
-                            </goals>
-                        </execution>
-                    </executions>
-                    <dependencies>
-                        <dependency>
-                            <groupId>com.puppycrawl.tools</groupId>
-                            <artifactId>checkstyle</artifactId>
-                            <version>${checkstyle.version}</version>
-                        </dependency>
-                    </dependencies>
                 </plugin>
 
                 <!-- PMD -->
@@ -370,7 +340,7 @@
             </plugins>
         </pluginManagement>
     </build>
-    
+
     <profiles>
         <!-- Development profile - relaxed checks, skip integration tests -->
         <profile>
@@ -378,13 +348,12 @@
             <properties>
                 <skipTests>false</skipTests>
                 <skipITs>true</skipITs>
-                <checkstyle.skip>true</checkstyle.skip>
                 <pmd.skip>true</pmd.skip>
                 <spotbugs.skip>true</spotbugs.skip>
                 <jacoco.skip>true</jacoco.skip>
             </properties>
         </profile>
-        
+
         <!-- Test profile - run all tests including integration -->
         <profile>
             <id>test</id>
@@ -393,27 +362,25 @@
                 <skipITs>false</skipITs>
             </properties>
         </profile>
-        
+
         <!-- Production profile - strict checks -->
         <profile>
             <id>prod</id>
             <properties>
                 <skipTests>false</skipTests>
                 <skipITs>false</skipITs>
-                <checkstyle.skip>false</checkstyle.skip>
                 <pmd.skip>false</pmd.skip>
                 <spotbugs.skip>false</spotbugs.skip>
                 <jacoco.skip>false</jacoco.skip>
             </properties>
         </profile>
-        
+
         <!-- Benchmark profile - only run benchmarks -->
         <profile>
             <id>benchmark</id>
             <properties>
                 <skipTests>true</skipTests>
                 <skipITs>true</skipITs>
-                <checkstyle.skip>true</checkstyle.skip>
                 <pmd.skip>true</pmd.skip>
                 <spotbugs.skip>true</spotbugs.skip>
                 <jacoco.skip>true</jacoco.skip>
