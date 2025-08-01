@@ -40,7 +40,7 @@ grpcurl -plaintext localhost:9090 list
 ```bash
 grpcurl -plaintext \
   -proto parser.proto \
-  -import-path ./src/main/proto/ \
+  -import-path /Users/marco-fulcrum/Fulcrum/fulcrum-proto/src/main/proto/ \
   -d '{"jobId": "test-123"}' \
   localhost:9090 \
   com.company.fulcrum.proto.parser.ParserService/ProcessJob

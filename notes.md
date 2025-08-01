@@ -165,7 +165,113 @@ parser-service/
 │           └── sample2.docx
 
 
+1. Bootstrap Project
+   1.1 Create Spring Boot project (Java 21, Maven, gRPC, AWS SDK, Tika dependencies).
+   1.2 Add fulcrum-proto dependency via GitHub Packages (as we discussed).
+   1.3 Add Dockerfile and basic docker-compose.yml for local dev.
 
+Test:
+
+Run mvn spring-boot:run, ensure app starts on gRPC port.
+
+Verify you can import classes from fulcrum-proto.
+
+2. gRPC Infrastructure
+   2.1 Create ParserGrpcService.java implementing ParserService from proto.
+   2.2 Create a dummy implementation (just return a fake JobResponse).
+   2.3 Add gRPC interceptors (LoggingInterceptor, TracingInterceptor).
+
+Test:
+
+Write a small client test to call ProcessJob() and confirm you get a dummy response.
+
+Verify interceptors log the request and inject trace_id correctly.
+
+3. S3 File Fetcher
+   3.1 Implement S3FileFetcherService.java:
+
+Use AWS SDK async client with virtual threads.
+
+Expose InputStream getFile(jobId, bucket, key).
+3.2 Wire it into ParserGrpcService (just download to disk for now).
+
+Test:
+
+Mock S3 (use LocalStack or Supabase Storage) and verify a known file is downloaded.
+
+Write unit test with temp files for success & failure cases.
+
+4. Tika Text Extraction
+   4.1 Implement TikaTextExtractorService.java:
+
+Uses a fixed thread pool (1 per core).
+
+Accepts InputStream or File and returns extracted text.
+4.2 Update ParserGrpcService to call it after fetching file.
+
+Test:
+
+Add a test corpus (test/resources/test-corpus/*.pdf) and validate extracted text contains expected strings.
+
+Include edge cases (image-only PDFs → low text density).
+
+5. OCR Fallback Service (gRPC Client)
+   5.1 Implement OcrFallbackService.java:
+
+Client streaming to OCR service using OcrInit and OcrChunk.
+
+Streams S3 file → OCR service.
+5.2 Hook into ParserGrpcService:
+
+If TikaTextExtractorService returns empty text (or fails criteria), fallback to OCR.
+
+Test:
+
+Mock OCR gRPC service:
+
+One test returns fake OCR text.
+
+One test simulates failure.
+
+Verify parser calls OCR only when extraction fails.
+
+6. Parse Decision Logic
+   6.1 Create ParseDecisionService.java:
+
+Encapsulates "Was text extraction good enough?" logic (e.g., word count < threshold → OCR).
+6.2 Wire into main flow.
+
+Test:
+
+Unit test thresholds and branching logic.
+
+7. Full Integration Test
+   7.1 Run docker-compose: Parser + OCR (mock) + LocalStack (S3).
+   7.2 Submit a real JobRequest via gRPC and verify:
+
+Text-only PDF returns Tika output.
+
+Image-only PDF triggers OCR.
+
+Test:
+
+Measure timings and validate JobResponse.success = true.
+
+8. Metrics & Error Handling
+   8.1 Add metrics (pages processed, processing time).
+   8.2 Handle and map all errors to JobResponse.failure_reason.
+
+Test:
+
+Simulate bad S3 key, bad file, OCR timeouts, etc. Ensure graceful errors.
+
+9. Containerization
+   9.1 Finalize Dockerfile and docker-compose.yml.
+   9.2 Push image to GitHub Container Registry.
+
+Test:
+
+Run the image standalone, confirm gRPC endpoints work from Forge.
 
 
 

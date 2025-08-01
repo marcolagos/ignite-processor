@@ -1,0 +1,231 @@
+tep 1: Define Core Modules (Dagger Modules)
+1A. Create a CoreModule for common resources
+Purpose: Provide configuration values, ExecutorServices for virtual and platform threads, and any shared dependencies.
+
+Where to put it?
+Option 1: com.fulcrum.parser.di (centralized DI package)
+
+Option 2: com.fulcrum.parser.config (if you want to group with app configuration)
+
+Option 3: com.fulcrum.parser.common (if you think it’s a generic utility layer)
+
+Recommendation: di is the clearest because this is purely for Dagger.
+
+Design Decisions:
+Executors: Provide two different executor services:
+
+Virtual threads for I/O (Executors.newVirtualThreadPerTaskExecutor())
+
+Fixed thread pool for CPU-bound parsing
+
+Rationale:
+
+Easy to test (mock or inject custom executors)
+
+Swappable (e.g., if you switch to a Work-Stealing pool in the future)
+
+Separation of concerns (avoid blocking virtual threads with Tika parsing)
+
+Class purpose: Provide fundamental resources needed by the rest of the application.
+Alternative names:
+
+ApplicationModule
+
+InfrastructureModule
+
+BaseModule
+
+Step 2: Set up AWS S3 Client and File Storage Logic
+2A. Create a StorageModule
+Purpose: Provide an S3Client (or AWS SDK client) and a FileStorage abstraction.
+
+Where to put it?
+Option 1: com.fulcrum.parser.storage (if S3 is one implementation of a generic storage layer)
+
+Option 2: com.fulcrum.parser.aws (if you’re strictly tied to AWS)
+
+Option 3: com.fulcrum.parser.external (for all external integrations)
+
+Recommendation: storage if you want to be flexible in the future.
+
+Design Decisions:
+Create an interface FileStorage with methods like downloadFile(String key)
+
+Reason: Allows swapping AWS S3 for another storage (GCS, local FS) in future
+
+Makes testing easier (inject a fake FileStorage)
+
+S3FileStorage implements FileStorage and uses the injected AWS S3 client.
+
+Class purpose: Abstract storage backend and hide AWS SDK complexity.
+Alternative names:
+
+RemoteFileService
+
+BlobStorage
+
+DocumentStorage
+
+Step 3: Define gRPC Clients and Servers
+3A. Incoming gRPC Service
+Create a GrpcServerModule that provides the server and incoming service handlers.
+
+Create service class: JobReceiverService (receives job requests from upstream)
+
+Where to put it?
+Option 1: com.fulcrum.parser.grpc.incoming
+
+Option 2: com.fulcrum.parser.jobs (if this is the main entrypoint)
+
+Option 3: com.fulcrum.parser.services (all services in one place)
+
+Recommendation: grpc.incoming because it’s transport-specific.
+
+Design Decisions:
+Separate service logic from transport: Have a JobProcessor (business logic) that the gRPC service delegates to.
+
+Reason:
+
+Business logic can be reused elsewhere (e.g., CLI tool, tests)
+
+Easier to mock gRPC layer
+
+Class purpose: Handle incoming RPC calls and hand off work.
+Alternative names:
+
+JobIngestionService
+
+JobInputHandler
+
+JobGateway
+
+3B. Outgoing gRPC Client
+Create GrpcClientModule for outgoing connections.
+
+Create OcrClient interface and an implementation GrpcOcrClient.
+
+Where to put it?
+Option 1: com.fulcrum.parser.grpc.outgoing
+
+Option 2: com.fulcrum.parser.ocr (if it's always OCR)
+
+Option 3: com.fulcrum.parser.external
+
+Recommendation: grpc.outgoing (keeps symmetry)
+
+Design Decisions:
+Hide raw gRPC stubs behind OcrClient interface
+
+Reason:
+
+Test-friendly (inject a fake client)
+
+Future-proof (can swap transport)
+
+Class purpose: Provide an abstraction for sending jobs to OCR service.
+Alternative names:
+
+OcrGateway
+
+RemoteOcrService
+
+OcrDispatcher
+
+Step 4: Job Orchestration
+4A. Create a JobProcessor
+Purpose: Orchestrates downloading, parsing, and sending jobs downstream.
+
+Where to put it?
+Option 1: com.fulcrum.parser.jobs
+
+Option 2: com.fulcrum.parser.core
+
+Option 3: com.fulcrum.parser.service
+
+Recommendation: jobs because it's the business core.
+
+Design Decisions:
+Inject FileStorage, ParserService, and OcrClient
+
+Submit parsing to CPU-bound executor and I/O operations to virtual-thread executor
+
+Reason: separation avoids blocking and improves throughput
+
+JobProcessor should be testable with fake dependencies.
+
+Class purpose: Core pipeline orchestration.
+Alternative names:
+
+JobCoordinator
+
+DocumentPipeline
+
+WorkFlowManager
+
+Step 5: Parsing (Tika)
+5A. Create a ParserService
+Purpose: Handle file parsing (PDF/DOCX → text).
+
+Where to put it?
+Option 1: com.fulcrum.parser.parsers
+
+Option 2: com.fulcrum.parser.content
+
+Option 3: com.fulcrum.parser.processing
+
+Recommendation: parsers (clear intent).
+
+Design Decisions:
+Interface ParserService with parse(File file): ParsedDocument
+
+Easier to inject mock parser
+
+Future: swap Tika for another library
+
+Class purpose: Extracts text from documents.
+Alternative names:
+
+DocumentParser
+
+ContentExtractor
+
+FileTextProcessor
+
+Step 6: Assemble the Dagger Component
+Create a AppComponent which ties all modules together.
+
+It will provide the main entrypoint and initialize gRPC servers.
+
+Where to put it?
+Option 1: com.fulcrum.parser.di (with other modules)
+
+Option 2: com.fulcrum.parser.bootstrap (if you want to isolate startup)
+
+Recommendation: di keeps it simple.
+
+Design Decisions:
+Single root component makes wiring explicit
+
+In tests, you can replace entire modules
+
+Class purpose: The root dependency graph for the app.
+Alternative names:
+
+ApplicationComponent
+
+RootComponent
+
+BootstrapComponent
+
+Next Steps
+Do you want me to:
+
+Draw a dependency diagram (to visualize how everything connects)?
+
+Show code stubs for each of these modules and services (Dagger annotations included)?
+
+Walk through threading setup (how virtual threads + platform threads integrate in JobProcessor)?
+
+Include test setup patterns for each layer?
+
+👉 Which of these would you like me to dive into first? Or should I start building out the actual file skeletons (with package choices)?
