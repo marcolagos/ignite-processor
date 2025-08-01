@@ -1,11 +1,15 @@
 package com.ignite.processor.service;
 
 import com.company.fulcrum.proto.common.JobRequest;
+import com.company.fulcrum.proto.common.JobResponse;
 import com.ignite.processor.common.Job;
 import com.ignite.processor.interfaces.JobOrchestrationService;
 import com.ignite.processor.interfaces.JobProcessingService;
 import com.ignite.processor.interfaces.Scheduler;
 import com.ignite.processor.common.ExecutableTask;
+
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 
 public class JobOrchestrationServiceImpl implements JobOrchestrationService {
 
@@ -18,12 +22,25 @@ public class JobOrchestrationServiceImpl implements JobOrchestrationService {
     }
 
     @Override
-    public void submitJob(JobRequest jobRequest) {
+    public CompletableFuture<Job> submitJobRequest(JobRequest jobRequest) {
         Job job = new Job(jobRequest);
+        CompletableFuture<Job> future = new CompletableFuture<>();
         ExecutableTask<Job> task = new ExecutableTask<>(
-            job, this.jobProcessingService::processJob, job.getEstimatedMemoryUsage()
+                job,
+                j -> {
+                    try {
+                        this.jobProcessingService.processJob(j);
+                        future.complete(j);
+                    } catch (Exception e) {
+                        j.failed();
+                        future.completeExceptionally(e);
+                    }
+                },
+                job.getEstimatedMemoryUsage()
         );
+
         this.jobScheduler.submitTask(task);
+        return future.orTimeout(300, TimeUnit.SECONDS); // TODO: Read from a config file
     }
 
     @Override

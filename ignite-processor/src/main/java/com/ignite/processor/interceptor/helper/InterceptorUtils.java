@@ -9,9 +9,6 @@ import java.util.UUID;
 
 import static com.ignite.processor.common.GrpcConstants.GRPC_TRACE_ID_KEY;
 
-/**
- * Utility methods for gRPC interceptors.
- */
 public final class InterceptorUtils {
     
     private InterceptorUtils() {

@@ -27,20 +27,18 @@ public class ResourceManagerServiceImpl implements ResourceManagerService {
     }
 
     @Override
-    public void acquireResources(long bytes) {
+    public void acquireResources(long bytes) throws InterruptedException {
         if (bytes > maxMemory) {
             throw new IllegalArgumentException("Requested memory " + bytes + " exceeds maximum " + maxMemory);
         }
 
-        lock.lock();
+        lock.lockInterruptibly();
         try {
             while (availableMemory < bytes) {
                 requestedMemory = bytes;
                 requestMemoryIsAvailable.await();
             }
             availableMemory -= bytes;
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
         } finally {
             lock.unlock();
         }
@@ -52,7 +50,7 @@ public class ResourceManagerServiceImpl implements ResourceManagerService {
         try {
             availableMemory += bytes;
             if (availableMemory > requestedMemory) {
-                requestMemoryIsAvailable.signalAll();
+                requestMemoryIsAvailable.signal();
             }
         } finally {
             lock.unlock();

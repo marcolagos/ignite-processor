@@ -10,9 +10,6 @@ import javax.inject.Singleton;
 
 import static com.ignite.processor.common.GrpcConstants.*;
 
-/**
- * Global gRPC server interceptor for logging incoming gRPC calls
- */
 @Singleton
 public class LoggingInterceptor implements ServerInterceptor {
 
@@ -32,7 +29,7 @@ public class LoggingInterceptor implements ServerInterceptor {
         String methodName = MDC.get(MDC_METHOD);
 
         if (log.isInfoEnabled()) {
-            log.info("gRPC request STARTED: service={}, method={}, trace_id={}, span_id={}, headers={}",
+            log.info("gRPC request started: service={}, method={}, trace_id={}, span_id={}, headers={}",
                     serviceName,
                     methodName,
                     traceId, spanId,

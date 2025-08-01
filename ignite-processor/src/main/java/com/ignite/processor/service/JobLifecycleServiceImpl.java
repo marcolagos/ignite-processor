@@ -19,9 +19,7 @@ public class JobLifecycleServiceImpl implements JobLifecycleService {
     public void onJobQueued(Job job) {}
 
     @Override
-    public void onJobStarted(Job job) {
-        job.startTimer();
-    }
+    public void onJobStarted(Job job) {}
 
     @Override
     public void onJobDownloaded(Job job) {}
@@ -30,22 +28,8 @@ public class JobLifecycleServiceImpl implements JobLifecycleService {
     public void onJobParsed(Job job) {}
 
     @Override
-    public void onJobCompleted(Job job) {
-        job.stopTimer();
-        Duration processingTime = Duration.between(
-                job.getProcessingStartTime(),
-                job.getProcessingEndTime()
-        );
-        logger.info(String.format("Job %s completed in %d ms",
-                job.getJobRequest().getJobId(),
-                processingTime.toMillis()));
-    }
+    public void onJobCompleted(Job job) {}
 
     @Override
-    public void onJobFailed(Job job, Throwable error) {
-        job.stopTimer();
-        logger.severe(String.format("Job %s failed: %s",
-                job.getJobRequest().getJobId(),
-                error.getMessage()));
-    }
+    public void onJobFailed(Job job, Throwable error) {}
 }

@@ -32,14 +32,11 @@ public class FileParserServiceImpl implements FileParserService {
     public CompletableFuture<String> parseFile(Job job, byte[] fileData) {
         FileType fileType = job.getJobRequest().getFileType();
         FileParser parser = parserMap.get(fileType);
-
         if (parser == null) {
-            throw new IllegalArgumentException("No parser found for file type: " + fileType);
+            return CompletableFuture.failedFuture(
+                new IllegalArgumentException("No parser found for file type: " + fileType)
+            );
         }
-
-        logger.info(String.format("Parsing file type %s for job %s",
-                fileType, job.getJobRequest().getJobId()));
-
         return CompletableFuture.supplyAsync(() -> parser.parse(fileData), executor);
     }
 }

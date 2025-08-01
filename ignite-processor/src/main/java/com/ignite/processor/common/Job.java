@@ -1,25 +1,29 @@
 package com.ignite.processor.common;
 
 import com.company.fulcrum.proto.common.JobRequest;
+
+import java.time.Duration;
 import java.time.Instant;
 
 public class Job {
 
+    // TODO: Read from config file
     private static final double PDF_MULTIPLIER = 10.0;
     private static final double DOCX_MULTIPLIER = 5.0;
     private static final double TXT_MULTIPLIER = 1.5;
     private static final double DEFAULT_MULTIPLIER = 2.0;
 
+    private boolean jobStatus = true;
+
     private final JobRequest jobRequest;
 
     private final Instant createdAt;
     private long estimatedMemoryUsage;
-    private long actualMemoryUsage;
     private Instant processingStartTime;
     private Instant processingEndTime;
 
     private String extractedText;
-    private boolean requiresOcr;
+    private boolean ocrFlag;
 
     public Job(JobRequest jobRequest) {
         this.jobRequest = jobRequest;
@@ -51,28 +55,18 @@ public class Job {
         this.processingEndTime = Instant.now();
     }
 
-    public Instant getCreatedAt() {
-        return createdAt;
+    public long getLifetimeMillis() {
+        Duration duration = Duration.between(createdAt, Instant.now());
+        return duration.toMillis();
+    }
+
+    public long getProcessingTime() {
+        Duration duration = Duration.between(this.processingStartTime, this.processingEndTime);
+        return duration.toMillis();
     }
 
     public long getEstimatedMemoryUsage() {
         return estimatedMemoryUsage;
-    }
-
-    public void setActualMemoryUsage(long actualMemoryUsage) {
-        this.actualMemoryUsage = actualMemoryUsage;
-    }
-
-    public long getActualMemoryUsage() {
-        return this.actualMemoryUsage;
-    }
-
-    public Instant getProcessingStartTime() {
-        return this.processingStartTime;
-    }
-
-    public Instant getProcessingEndTime() {
-        return processingEndTime;
     }
 
     public String getExtractedText() {
@@ -83,11 +77,19 @@ public class Job {
         this.extractedText = extractedText;
     }
 
-    public boolean requiresOcr() {
-        return requiresOcr;
+    public boolean getOcrFlag() {
+        return ocrFlag;
     }
 
-    public void setRequiresOcr(boolean requiresOcr) {
-        this.requiresOcr = requiresOcr;
+    public void setOcrFlag(boolean requiresOcr) {
+        this.ocrFlag = requiresOcr;
+    }
+
+    public boolean getJobStatus() {
+        return this.jobStatus;
+    }
+
+    public void failed() {
+        this.jobStatus = false;
     }
 }

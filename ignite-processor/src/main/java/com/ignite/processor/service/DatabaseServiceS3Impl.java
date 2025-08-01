@@ -21,7 +21,7 @@ public class DatabaseServiceS3Impl implements DatabaseService {
 
     @Inject
     public DatabaseServiceS3Impl() {
-        this.s3Client = S3Client.create();
+        this.s3Client = S3Client.create(); // TODO: Read from config file
     }
 
     @Override

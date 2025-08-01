@@ -2,9 +2,6 @@ package com.ignite.processor.common;
 
 import io.grpc.Metadata;
 
-/**
- * Constants used for gRPC metadata keys and interceptor configuration
- */
 public final class GrpcConstants {
     
     private GrpcConstants() {}

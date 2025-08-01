@@ -21,14 +21,12 @@ public class JobProcessingServiceImpl implements JobProcessingService {
     }
 
     @Override
-    public void processJob(Job job) {
-        try {
+    public void processJob(Job job) throws InterruptedException {
+            job.startTimer();
             byte[] fileData = databaseService.download(job);
             fileParserService.parseFile(job, fileData);
-            // TODO: clear fileData + return text by building JobResponse
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-
+            fileData = null;
+            job.stopTimer();
     }
 }
+

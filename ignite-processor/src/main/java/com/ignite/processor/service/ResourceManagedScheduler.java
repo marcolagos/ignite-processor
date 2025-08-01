@@ -42,6 +42,7 @@ public class ResourceManagedScheduler<T> implements Scheduler<T> {
         try {
             taskQueue.put(task);
         } catch (InterruptedException e) {
+            // should never happen with unbounded queue
             Thread.currentThread().interrupt();
             throw new RuntimeException(e);
         }

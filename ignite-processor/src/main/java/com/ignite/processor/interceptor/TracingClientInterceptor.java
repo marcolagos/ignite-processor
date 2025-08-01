@@ -5,10 +5,6 @@ import org.slf4j.MDC;
 
 import static com.ignite.processor.common.GrpcConstants.*;
 
-/**
- * Client-side interceptor that propagates trace and context information
- * from MDC into outgoing gRPC metadata headers
- */
 public class TracingClientInterceptor implements ClientInterceptor {
 
     @Override

@@ -11,9 +11,6 @@ import javax.inject.Singleton;
 import static com.ignite.processor.common.GrpcConstants.*;
 import static com.ignite.processor.interceptor.helper.InterceptorUtils.*;
 
-/**
- * Generates or extracts incoming gRPC metadata and sets them into MDC
- */
 @Singleton
 public class TracingInterceptor implements ServerInterceptor {
 
