@@ -28,7 +28,8 @@
         <aws-sdk.version>2.29.22</aws-sdk.version>
 
         <!-- Document processing versions -->
-        <tika.version>3.2.1</tika.version>
+        <poi.version>5.3.0</poi.version>
+        <pdfbox.version>3.0.3</pdfbox.version>
 
         <!-- Fulcrum Proto dependency placeholder -->
         <fulcrum-proto.version>1.2.4</fulcrum-proto.version>
@@ -116,16 +117,30 @@
             </dependency>
 
             <!-- Document processing -->
+            <!-- Apache POI for Office documents -->
             <dependency>
-                <groupId>org.apache.tika</groupId>
-                <artifactId>tika-core</artifactId>
-                <version>${tika.version}</version>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi</artifactId>
+                <version>${poi.version}</version>
             </dependency>
-
+            
             <dependency>
-                <groupId>org.apache.tika</groupId>
-                <artifactId>tika-parsers-standard-package</artifactId>
-                <version>${tika.version}</version>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi-ooxml</artifactId>
+                <version>${poi.version}</version>
+            </dependency>
+            
+            <dependency>
+                <groupId>org.apache.poi</groupId>
+                <artifactId>poi-scratchpad</artifactId>
+                <version>${poi.version}</version>
+            </dependency>
+            
+            <!-- PDFBox for PDF processing -->
+            <dependency>
+                <groupId>org.apache.pdfbox</groupId>
+                <artifactId>pdfbox</artifactId>
+                <version>${pdfbox.version}</version>
             </dependency>
 
             <!-- Fulcrum Proto -->
