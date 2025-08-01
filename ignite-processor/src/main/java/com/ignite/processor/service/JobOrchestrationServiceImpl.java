@@ -8,14 +8,18 @@ import com.ignite.processor.interfaces.JobProcessingService;
 import com.ignite.processor.interfaces.Scheduler;
 import com.ignite.processor.common.ExecutableTask;
 
+import javax.inject.Inject;
+import javax.inject.Singleton;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
+@Singleton
 public class JobOrchestrationServiceImpl implements JobOrchestrationService {
 
     private final Scheduler<Job> jobScheduler;
     private final JobProcessingService jobProcessingService;
 
+    @Inject
     public JobOrchestrationServiceImpl(Scheduler<Job> scheduler, JobProcessingService jobProcessingService) {
         this.jobScheduler = scheduler;
         this.jobProcessingService = jobProcessingService;

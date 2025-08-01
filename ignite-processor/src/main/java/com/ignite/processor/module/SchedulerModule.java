@@ -21,18 +21,14 @@ public abstract class SchedulerModule {
     @Singleton
     abstract Scheduler<Job> bindScheduler(ResourceManagedScheduler<Job> impl);
 
-    @Provides
+    @Binds
     @Singleton
-    BlockingQueue<ExecutableTask<Job>> provideBlockingQueue() {
-        return new LinkedBlockingQueue<>();
-    }
+    abstract BlockingQueue<ExecutableTask<Job>> provideBlockingQueue(LinkedBlockingQueue<ExecutableTask<Job>> impl);
 
     @Provides
     @Singleton
-    ResourceManagerService provideResourceManagerService() {
-        // TODO: Read from a configuration file
-        long MAX_MEMORY = 1024;
+    static ResourceManagerService provideResourceManagerService() {
+        long MAX_MEMORY = 1024; // TODO: Read from config file
         return new ResourceManagerServiceImpl(MAX_MEMORY);
     }
 }
-

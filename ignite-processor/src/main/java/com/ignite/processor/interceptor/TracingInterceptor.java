@@ -6,6 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 
+import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import static com.ignite.processor.common.GrpcConstants.*;
@@ -15,6 +16,10 @@ import static com.ignite.processor.interceptor.helper.InterceptorUtils.*;
 public class TracingInterceptor implements ServerInterceptor {
 
     private static final Logger log = LoggerFactory.getLogger(TracingInterceptor.class);
+    
+    @Inject
+    public TracingInterceptor() {
+    }
 
     @Override
     public <ReqT, RespT> ServerCall.Listener<ReqT> interceptCall(

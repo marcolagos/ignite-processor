@@ -1,5 +1,6 @@
 package com.ignite.processor.component;
 
+import com.ignite.processor.IgniteLifecycleManager;
 import com.ignite.processor.interfaces.GrpcServerController;
 import com.ignite.processor.interfaces.JobOrchestrationService;
 import com.ignite.processor.module.*;
@@ -14,9 +15,9 @@ import javax.inject.Singleton;
         SchedulerModule.class,
         ProcessingModule.class,
         GrpcServerModule.class,
-        InterceptorModule.class
+        InterceptorModule.class,
+        OrchestrationModule.class
 })
 public interface IgniteProcessingComponent {
-    JobOrchestrationService getJobOrchestrationService();
-    GrpcServerController getGrpcServerManager();
+    IgniteLifecycleManager getIgniteLifecycleManager();
 }

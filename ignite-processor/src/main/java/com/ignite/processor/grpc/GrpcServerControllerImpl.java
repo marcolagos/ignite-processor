@@ -1,14 +1,11 @@
 package com.ignite.processor.grpc;
 
-import com.ignite.processor.interceptor.GrpcExceptionInterceptor;
 import com.ignite.processor.interfaces.GrpcServerController;
-import dagger.Provides;
 import io.grpc.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import javax.inject.Inject;
-import javax.inject.Named;
 import javax.inject.Singleton;
 import java.io.IOException;
 import java.util.List;
