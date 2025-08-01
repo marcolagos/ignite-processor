@@ -1,15 +1,14 @@
-package com.ignite.processor.component;
+package com.ignite.processor;
 
-import com.ignite.processor.IgniteLifecycleManager;
-import com.ignite.processor.interfaces.GrpcServerController;
-import com.ignite.processor.interfaces.JobOrchestrationService;
 import com.ignite.processor.module.*;
 import dagger.Component;
 
 import javax.inject.Singleton;
 
+@SuppressWarnings("unused")
 @Singleton
 @Component(modules = {
+        ConfigModule.class,
         ExecutorModule.class,
         ParserModule.class,
         SchedulerModule.class,
@@ -20,4 +19,10 @@ import javax.inject.Singleton;
 })
 public interface IgniteProcessingComponent {
     IgniteLifecycleManager getIgniteLifecycleManager();
+    
+    @Component.Builder
+    interface Builder {
+        Builder configModule(ConfigModule configModule);
+        IgniteProcessingComponent build();
+    }
 }

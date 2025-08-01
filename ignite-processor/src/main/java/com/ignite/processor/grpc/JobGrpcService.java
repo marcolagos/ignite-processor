@@ -4,6 +4,7 @@ import com.company.fulcrum.proto.common.JobRequest;
 import com.company.fulcrum.proto.common.JobResponse;
 import com.company.fulcrum.proto.parser.ParserServiceGrpc;
 import com.ignite.processor.common.Job;
+import com.ignite.processor.config.AppConfig;
 import com.ignite.processor.interfaces.JobOrchestrationService;
 import io.grpc.Status;
 import io.grpc.stub.StreamObserver;
@@ -16,21 +17,34 @@ import java.util.concurrent.CompletableFuture;
 public class JobGrpcService extends ParserServiceGrpc.ParserServiceImplBase {
     
     private final JobOrchestrationService jobOrchestrationService;
+    private final AppConfig appConfig;
 
     @Inject
-    public JobGrpcService(JobOrchestrationService jobOrchestrationService) {
+    public JobGrpcService(JobOrchestrationService jobOrchestrationService, AppConfig appConfig) {
         this.jobOrchestrationService = jobOrchestrationService;
+        this.appConfig = appConfig;
     }
 
     @Override
     public void processJob(JobRequest request, StreamObserver<JobResponse> responseObserver) {
+        long maxFileSizeBytes = appConfig.getJob().getMaxFileSize() * 1024L * 1024L; // MB to bytes
+
+        if (request.getFileSizeBytes() > maxFileSizeBytes) {
+            responseObserver.onError(
+                    Status.INVALID_ARGUMENT
+                            .withDescription("File size exceeds max allowed limit of " + appConfig.getJob().getMaxFileSize() + " MB")
+                            .asRuntimeException()
+            );
+            return;
+        }
+
         CompletableFuture<Job> future = jobOrchestrationService.submitJobRequest(request);
         future.whenComplete((job, err) -> {
             if (err != null) {
                 responseObserver.onError(
-                    Status.INTERNAL
-                        .withCause(err)
-                        .asRuntimeException()
+                        Status.INTERNAL
+                                .withCause(err)
+                                .asRuntimeException()
                 );
             } else {
                 JobResponse response = JobResponse.newBuilder()

@@ -1,33 +1,32 @@
 package com.ignite.processor.common;
 
 import com.company.fulcrum.proto.common.JobRequest;
+import lombok.Getter;
+import lombok.Setter;
 
-import java.time.Duration;
-import java.time.Instant;
+import static com.ignite.processor.common.Constants.*;
 
 public class Job {
 
-    // TODO: Read from config file
-    private static final double PDF_MULTIPLIER = 10.0;
-    private static final double DOCX_MULTIPLIER = 5.0;
-    private static final double TXT_MULTIPLIER = 1.5;
-    private static final double DEFAULT_MULTIPLIER = 2.0;
-
+    @Getter @Setter
     private boolean jobStatus = true;
 
+    @Getter
     private final JobRequest jobRequest;
 
-    private final Instant createdAt;
+    @Getter
     private long estimatedMemoryUsage;
-    private Instant processingStartTime;
-    private Instant processingEndTime;
+    private long processingStartTime;
+    private long processingEndTime;
 
+    @Getter @Setter
     private String extractedText;
+
+    @Getter @Setter
     private boolean ocrFlag;
 
     public Job(JobRequest jobRequest) {
         this.jobRequest = jobRequest;
-        this.createdAt = Instant.now();
         computeEstimatedMemoryUsage();
     }
 
@@ -39,57 +38,18 @@ public class Job {
             case TXT -> TXT_MULTIPLIER;
             default -> DEFAULT_MULTIPLIER;
         };
-
         this.estimatedMemoryUsage = (long) (fileSize * multiplier);
     }
 
-    public JobRequest getJobRequest() {
-        return jobRequest;
-    }
-
     public void startTimer() {
-        this.processingStartTime = Instant.now();
+        this.processingStartTime = System.nanoTime();
     }
 
     public void stopTimer() {
-        this.processingEndTime = Instant.now();
-    }
-
-    public long getLifetimeMillis() {
-        Duration duration = Duration.between(createdAt, Instant.now());
-        return duration.toMillis();
+        this.processingEndTime = System.nanoTime();
     }
 
     public long getProcessingTime() {
-        Duration duration = Duration.between(this.processingStartTime, this.processingEndTime);
-        return duration.toMillis();
-    }
-
-    public long getEstimatedMemoryUsage() {
-        return estimatedMemoryUsage;
-    }
-
-    public String getExtractedText() {
-        return extractedText;
-    }
-
-    public void setExtractedText(String extractedText) {
-        this.extractedText = extractedText;
-    }
-
-    public boolean getOcrFlag() {
-        return ocrFlag;
-    }
-
-    public void setOcrFlag(boolean requiresOcr) {
-        this.ocrFlag = requiresOcr;
-    }
-
-    public boolean getJobStatus() {
-        return this.jobStatus;
-    }
-
-    public void failed() {
-        this.jobStatus = false;
+        return (processingEndTime - processingStartTime) / 1_000_000L; // ms
     }
 }

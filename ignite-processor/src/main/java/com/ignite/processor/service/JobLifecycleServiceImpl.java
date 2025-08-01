@@ -5,7 +5,6 @@ import com.ignite.processor.interfaces.JobLifecycleService;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
-import java.time.Duration;
 import java.util.logging.Logger;
 
 @Singleton

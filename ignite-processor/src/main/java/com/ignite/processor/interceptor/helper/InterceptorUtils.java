@@ -1,13 +1,11 @@
 package com.ignite.processor.interceptor.helper;
 
-import com.ignite.processor.common.GrpcConstants;
 import io.grpc.Metadata;
 import io.grpc.MethodDescriptor;
-import org.slf4j.MDC;
 
 import java.util.UUID;
 
-import static com.ignite.processor.common.GrpcConstants.GRPC_TRACE_ID_KEY;
+import static com.ignite.processor.common.Constants.GRPC_TRACE_ID_KEY;
 
 public final class InterceptorUtils {
     
@@ -46,14 +44,6 @@ public final class InterceptorUtils {
             return fullMethodName.substring(lastSlashIndex + 1);
         }
         return fullMethodName;
-    }
-
-    public static void clearMdcContext() {
-        MDC.remove(GrpcConstants.MDC_TRACE_ID);
-        MDC.remove(GrpcConstants.MDC_SPAN_ID);
-        MDC.remove(GrpcConstants.MDC_SERVICE);
-        MDC.remove(GrpcConstants.MDC_METHOD);
-        MDC.remove(GrpcConstants.MDC_REQUEST_DURATION);
     }
 
     public static String formatDuration(long startTime, long endTime) {

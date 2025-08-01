@@ -2,21 +2,17 @@ package com.ignite.processor.interceptor;
 
 import com.ignite.processor.interceptor.helper.TraceContext;
 import io.grpc.*;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import static com.ignite.processor.common.GrpcConstants.*;
+import static com.ignite.processor.common.Constants.*;
 import static com.ignite.processor.interceptor.helper.InterceptorUtils.*;
 
 @Singleton
 public class TracingInterceptor implements ServerInterceptor {
 
-    private static final Logger log = LoggerFactory.getLogger(TracingInterceptor.class);
-    
     @Inject
     public TracingInterceptor() {
     }
@@ -39,7 +35,7 @@ public class TracingInterceptor implements ServerInterceptor {
         traceContext.applyToMdc();
 
         // outgoing responses from fulcrum parser
-        ServerCall<ReqT, RespT> tracedCall = new ForwardingServerCall.SimpleForwardingServerCall<ReqT, RespT>(call) {
+        ServerCall<ReqT, RespT> tracedCall = new ForwardingServerCall.SimpleForwardingServerCall<>(call) {
             @Override
             public void sendHeaders(Metadata responseHeaders) {
                 responseHeaders.put(GRPC_TRACE_ID_KEY, traceId);

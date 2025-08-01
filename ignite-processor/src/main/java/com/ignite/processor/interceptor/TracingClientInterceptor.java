@@ -3,7 +3,7 @@ package com.ignite.processor.interceptor;
 import io.grpc.*;
 import org.slf4j.MDC;
 
-import static com.ignite.processor.common.GrpcConstants.*;
+import static com.ignite.processor.common.Constants.*;
 
 public class TracingClientInterceptor implements ClientInterceptor {
 
@@ -13,7 +13,7 @@ public class TracingClientInterceptor implements ClientInterceptor {
             CallOptions callOptions,
             Channel channel) {
 
-        return new ForwardingClientCall.SimpleForwardingClientCall<ReqT, RespT>(
+        return new ForwardingClientCall.SimpleForwardingClientCall<>(
                 channel.newCall(methodDescriptor, callOptions)) {
 
             @Override

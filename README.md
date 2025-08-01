@@ -27,6 +27,8 @@ You can create a token that only has read permissions from Github Packages
 
 ```bash
 mvn clean package
+java -jar ignite-processor-1.0.0-SNAPSHOT.jar 
+
 docker build -t fulcrum-parser:latest .
 docker-compose up -d
 docker ps

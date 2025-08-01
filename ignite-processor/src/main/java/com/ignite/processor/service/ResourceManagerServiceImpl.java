@@ -1,9 +1,11 @@
 package com.ignite.processor.service;
 
 import com.ignite.processor.interfaces.ResourceManagerService;
+import com.sun.management.OperatingSystemMXBean;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
+import java.lang.management.ManagementFactory;
 import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.ReentrantLock;
 
@@ -18,12 +20,19 @@ public class ResourceManagerServiceImpl implements ResourceManagerService {
     private final Condition requestMemoryIsAvailable;
 
     @Inject
-    public ResourceManagerServiceImpl(long maxMemory) {
-        this.maxMemory = maxMemory;
+    public ResourceManagerServiceImpl() {
+        this.maxMemory = getMaxMemory();
         this.availableMemory = maxMemory;
         this.requestedMemory = 0;
         this.lock = new ReentrantLock();
         this.requestMemoryIsAvailable = lock.newCondition();
+    }
+
+    private long getMaxMemory() {
+        long freeHeapMemory = Runtime.getRuntime().freeMemory() + (Runtime.getRuntime().maxMemory() - Runtime.getRuntime().totalMemory());
+        OperatingSystemMXBean osBean = (OperatingSystemMXBean) ManagementFactory.getOperatingSystemMXBean();
+        long freeSystemMemory = osBean.getFreeMemorySize();
+        return Math.min(freeHeapMemory, freeSystemMemory);
     }
 
     @Override

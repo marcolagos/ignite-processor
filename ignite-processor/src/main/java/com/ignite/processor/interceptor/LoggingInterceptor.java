@@ -9,13 +9,13 @@ import org.slf4j.MDC;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import static com.ignite.processor.common.GrpcConstants.*;
+import static com.ignite.processor.common.Constants.*;
 
 @Singleton
 public class LoggingInterceptor implements ServerInterceptor {
 
     private static final Logger log = LoggerFactory.getLogger(LoggingInterceptor.class);
-    
+
     @Inject
     public LoggingInterceptor() {
     }
@@ -47,16 +47,20 @@ public class LoggingInterceptor implements ServerInterceptor {
                 long endTime = System.nanoTime();
                 String duration = InterceptorUtils.formatDuration(startTime, endTime);
 
-                if (status.isOk()) {
-                    if (log.isInfoEnabled()) {
-                        log.info("gRPC request completed: method={}, trace_id={}, span_id={}, status={}, duration={}",
-                                methodName, traceId, spanId, status.getCode(), duration);
+                try {
+                    if (status.isOk()) {
+                        if (log.isInfoEnabled()) {
+                            log.info("gRPC request completed: method={}, trace_id={}, span_id={}, status={}, duration={}",
+                                    methodName, traceId, spanId, status.getCode(), duration);
+                        }
+                    } else {
+                        if (log.isErrorEnabled()) {
+                            log.error("gRPC request failed: method={}, trace_id={}, span_id={}, status={}, description={}, duration={}",
+                                    methodName, traceId, spanId, status.getCode(), status.getDescription(), duration);
+                        }
                     }
-                } else {
-                    if (log.isErrorEnabled()) {
-                        log.error("gRPC request failed: method={}, trace_id={}, span_id={}, status={}, description={}, duration={}",
-                                methodName, traceId, spanId, status.getCode(), status.getDescription(), duration);
-                    }
+                } finally {
+                    MDC.clear();
                 }
                 super.close(status, trailers);
             }
@@ -69,8 +73,12 @@ public class LoggingInterceptor implements ServerInterceptor {
             public void onCancel() {
                 long endTime = System.nanoTime();
                 String duration = InterceptorUtils.formatDuration(startTime, endTime);
-                log.warn("gRPC request cancelled: method={}, trace_id={}, span_id={}, duration={}",
-                        methodName, traceId, spanId, duration);
+                try {
+                    log.warn("gRPC request cancelled: method={}, trace_id={}, span_id={}, duration={}",
+                            methodName, traceId, spanId, duration);
+                } finally {
+                    MDC.clear();
+                }
                 super.onCancel();
             }
         };

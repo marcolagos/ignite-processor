@@ -8,8 +8,8 @@
     </appender>
 
     <!-- Set logging levels -->
-    <logger name="com.fulcrum.parser" level="DEBUG"/>
-    <logger name="com.fulcrum.parser.interceptor" level="INFO"/>
+    <logger name="com.ignite.processor" level="DEBUG"/>
+    <logger name="com.ignite.processor.interceptor" level="INFO"/>
 
     <!-- Root logger -->
     <root level="INFO">

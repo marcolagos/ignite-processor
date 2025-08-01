@@ -18,7 +18,7 @@ import javax.inject.Singleton;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.TimeoutException;
 
-import static com.ignite.processor.common.GrpcConstants.*;
+import static com.ignite.processor.common.Constants.*;
 
 // TODO: cleanup exception handling and logs, balance GrpcExceptionInterceptor and LoggingInterceptor + application logs
 @Singleton
@@ -44,7 +44,7 @@ public class GrpcExceptionInterceptor implements ServerInterceptor {
             
         } catch (Exception e) {
             handleException(e, wrappedCall);
-            return new ServerCall.Listener<ReqT>() {};
+            return new ServerCall.Listener<>() {};
         }
     }
 
@@ -55,11 +55,11 @@ public class GrpcExceptionInterceptor implements ServerInterceptor {
             case StatusException e -> e.getStatus();
             case StatusRuntimeException e -> e.getStatus();
             case IllegalArgumentException e -> Status.INVALID_ARGUMENT.withDescription(e.getMessage());
-            case TimeoutException e -> Status.DEADLINE_EXCEEDED.withDescription("Operation timed out");
-            case CancellationException e -> Status.CANCELLED.withDescription("Operation was cancelled");
-            case SecurityException e -> Status.PERMISSION_DENIED.withDescription("Permission denied");
-            case UnsupportedOperationException e -> Status.UNIMPLEMENTED.withDescription("Operation not supported");
-            case OutOfMemoryError e -> Status.RESOURCE_EXHAUSTED.withDescription("Out of memory");
+            case TimeoutException ignored -> Status.DEADLINE_EXCEEDED.withDescription("Operation timed out");
+            case CancellationException ignored -> Status.CANCELLED.withDescription("Operation was cancelled");
+            case SecurityException ignored -> Status.PERMISSION_DENIED.withDescription("Permission denied");
+            case UnsupportedOperationException ignored -> Status.UNIMPLEMENTED.withDescription("Operation not supported");
+            case OutOfMemoryError ignored -> Status.RESOURCE_EXHAUSTED.withDescription("Out of memory");
             default -> Status.INTERNAL.withDescription("Internal server error");
         };
 
@@ -81,7 +81,7 @@ public class GrpcExceptionInterceptor implements ServerInterceptor {
         }
     }
 
-    private class ExceptionHandlingServerCall<ReqT, RespT> 
+    private static class ExceptionHandlingServerCall<ReqT, RespT>
             extends ForwardingServerCall.SimpleForwardingServerCall<ReqT, RespT> {
         
         ExceptionHandlingServerCall(ServerCall<ReqT, RespT> delegate) {

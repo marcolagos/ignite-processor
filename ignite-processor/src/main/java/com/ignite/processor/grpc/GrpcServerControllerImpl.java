@@ -1,5 +1,7 @@
 package com.ignite.processor.grpc;
 
+import com.ignite.processor.config.AppConfig;
+import com.ignite.processor.config.GrpcConfig;
 import com.ignite.processor.interfaces.GrpcServerController;
 import io.grpc.*;
 import io.grpc.protobuf.services.ProtoReflectionService;
@@ -17,29 +19,24 @@ public class GrpcServerControllerImpl implements GrpcServerController {
     
     private static final Logger log = LoggerFactory.getLogger(GrpcServerControllerImpl.class);
 
-    // TODO: Read from config file
-    private static final int MAX_MESSAGE_SIZE = 100 * 1024 * 1024; // 100MB
-    private static final int SHUTDOWN_GRACE_PERIOD_SECONDS = 30;
-    private static final int PORT = 8080;
-    private static final int KEEPALIVE_TIME = 30;
-    private static final int KEEPALIVE_TIMEOUT = 5;
-    private static final int HANDSHAKE_TIMEOUT = 5;
-
+    private final GrpcConfig.ServerConfig serverConfig;
     private final Server server;
 
     @Inject
-    public GrpcServerControllerImpl(List<BindableService> grpcServices, List<ServerInterceptor> interceptors) {
+    public GrpcServerControllerImpl(List<BindableService> grpcServices, List<ServerInterceptor> interceptors, AppConfig appConfig) {
+        this.serverConfig = appConfig.getGrpc().getServer();
         this.server = buildServer(grpcServices, interceptors);
     }
 
     public Server buildServer(List<BindableService> grpcServices, List<ServerInterceptor> interceptors) {
-        ServerBuilder<?> serverBuilder = ServerBuilder.forPort(PORT)
-                .maxInboundMessageSize(MAX_MESSAGE_SIZE)
-                .keepAliveTime(KEEPALIVE_TIME, TimeUnit.SECONDS)
-                .keepAliveTimeout(KEEPALIVE_TIMEOUT, TimeUnit.SECONDS)
-                .permitKeepAliveWithoutCalls(true)
-                .handshakeTimeout(HANDSHAKE_TIMEOUT, TimeUnit.SECONDS)
+        ServerBuilder<?> serverBuilder = ServerBuilder.forPort(serverConfig.getPort())
+                .maxInboundMessageSize(serverConfig.getMaxMessageSize())
+                .keepAliveTime(serverConfig.getKeepalive(), TimeUnit.SECONDS)
+                .keepAliveTimeout(serverConfig.getKeepaliveTimeout(), TimeUnit.SECONDS)
+                .permitKeepAliveWithoutCalls(serverConfig.isKeepaliveWithoutCalls())
+                .handshakeTimeout(serverConfig.getHandshakeTimeout(), TimeUnit.SECONDS)
                 .addService(ProtoReflectionService.newInstance());
+
         for (BindableService service : grpcServices) {
             serverBuilder.addService(service);
         }
@@ -53,7 +50,7 @@ public class GrpcServerControllerImpl implements GrpcServerController {
     @Override
     public void start() throws IOException {
         server.start();
-        log.info("gRPC server started successfully on port {}", PORT);
+        log.info("gRPC server started successfully on port {}", serverConfig.getPort());
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             log.info("Shutdown hook triggered, stopping gRPC server...");
             try {
@@ -63,7 +60,7 @@ public class GrpcServerControllerImpl implements GrpcServerController {
             }
         }));
 
-        log.info("gRPC server is ready to accept connections on port {}", PORT);
+        log.info("gRPC server is ready to accept connections on port {}", serverConfig.getPort());
         log.info("Server services: {}", server.getServices());
     }
 
@@ -73,8 +70,8 @@ public class GrpcServerControllerImpl implements GrpcServerController {
             log.info("Initiating graceful shutdown of gRPC server...");
             server.shutdown();
             try {
-                if (!server.awaitTermination(SHUTDOWN_GRACE_PERIOD_SECONDS, TimeUnit.SECONDS)) {
-                    log.warn("Server did not terminate within {} seconds, forcing shutdown", SHUTDOWN_GRACE_PERIOD_SECONDS);
+                if (!server.awaitTermination(serverConfig.getShutdownGracePeriod(), TimeUnit.SECONDS)) {
+                    log.warn("Server did not terminate within {} seconds, forcing shutdown", serverConfig.getShutdownGracePeriod());
                     server.shutdownNow();
                     if (!server.awaitTermination(5, TimeUnit.SECONDS)) {
                         log.error("Server did not terminate after forced shutdown");

@@ -6,7 +6,6 @@ import com.ignite.processor.interfaces.ResourceManagerService;
 import com.ignite.processor.interfaces.Scheduler;
 import com.ignite.processor.service.ResourceManagedScheduler;
 import com.ignite.processor.service.ResourceManagerServiceImpl;
-import dagger.Binds;
 import dagger.Module;
 import dagger.Provides;
 
@@ -14,13 +13,7 @@ import javax.inject.Singleton;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
-import dagger.Module;
-import dagger.Provides;
-
-import javax.inject.Singleton;
-import java.util.concurrent.BlockingQueue;
-import java.util.concurrent.LinkedBlockingQueue;
-
+@SuppressWarnings("unused")
 @Module
 public class SchedulerModule {
 
@@ -39,7 +32,6 @@ public class SchedulerModule {
     @Provides
     @Singleton
     static ResourceManagerService provideResourceManagerService() {
-        long MAX_MEMORY = 1024; // TODO: Read from config file
-        return new ResourceManagerServiceImpl(MAX_MEMORY);
+        return new ResourceManagerServiceImpl();
     }
 }

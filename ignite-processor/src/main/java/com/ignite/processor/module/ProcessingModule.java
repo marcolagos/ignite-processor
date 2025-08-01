@@ -11,6 +11,7 @@ import dagger.Module;
 
 import javax.inject.Singleton;
 
+@SuppressWarnings("unused")
 @Module
 public abstract class ProcessingModule {
 

@@ -34,7 +34,6 @@ public class ResourceManagedScheduler<T> implements Scheduler<T> {
     public void shutdown() {
         shutdown = true;
         dispatcherThread.interrupt();
-        // TODO: shutdown executor service
     }
 
     @Override

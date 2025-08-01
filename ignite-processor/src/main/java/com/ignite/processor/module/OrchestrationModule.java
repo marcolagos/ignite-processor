@@ -9,6 +9,7 @@ import dagger.Module;
 
 import javax.inject.Singleton;
 
+@SuppressWarnings("unused")
 @Module
 public abstract class OrchestrationModule {
 
@@ -16,7 +17,7 @@ public abstract class OrchestrationModule {
     @Singleton
     abstract JobOrchestrationService bindJobOrchestrationService(JobOrchestrationServiceImpl impl);
 
-    // TODO: actually use in classes
+    // TODO: implement job lifecycle
     @Binds
     @Singleton
     abstract JobLifecycleService bindJobLifecycleService(JobLifecycleServiceImpl impl);

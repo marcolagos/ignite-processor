@@ -7,6 +7,7 @@ import com.ignite.processor.interfaces.JobProcessingService;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
+import java.util.concurrent.CompletionException;
 
 @Singleton
 public class JobProcessingServiceImpl implements JobProcessingService {
@@ -22,11 +23,17 @@ public class JobProcessingServiceImpl implements JobProcessingService {
 
     @Override
     public void processJob(Job job) throws InterruptedException {
-            job.startTimer();
-            byte[] fileData = databaseService.download(job);
-            fileParserService.parseFile(job, fileData);
-            fileData = null;
+        job.startTimer();
+        byte[] fileData = databaseService.download(job);
+
+        try {
+            fileParserService.parseFile(job, fileData).join();
+        } catch (CompletionException e) {
+            job.setJobStatus(false);
+            throw new RuntimeException("Parsing failed", e.getCause());
+        } finally {
             job.stopTimer();
+        }
     }
 }
 

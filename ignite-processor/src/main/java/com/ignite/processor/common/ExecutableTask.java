@@ -1,10 +1,14 @@
 package com.ignite.processor.common;
 
+import lombok.Getter;
+
 import java.util.function.Consumer;
 
 public class ExecutableTask<T> {
     private final T data;
     private final Consumer<T> processor;
+
+    @Getter
     private final long estimatedMemoryUsage;
 
     public ExecutableTask(T data, Consumer<T> processor, long estimatedMemoryUsage) {
@@ -15,9 +19,5 @@ public class ExecutableTask<T> {
 
     public void process() {
         processor.accept(data);
-    }
-
-    public long getEstimatedMemoryUsage() {
-        return this.estimatedMemoryUsage;
     }
 }

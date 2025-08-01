@@ -2,7 +2,7 @@ package com.ignite.processor.interceptor.helper;
 
 import org.slf4j.MDC;
 
-import static com.ignite.processor.common.GrpcConstants.*;
+import static com.ignite.processor.common.Constants.*;
 
 public class TraceContext {
     private final String traceId;
