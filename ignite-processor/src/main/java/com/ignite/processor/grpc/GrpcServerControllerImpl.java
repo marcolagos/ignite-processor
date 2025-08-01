@@ -2,6 +2,7 @@ package com.ignite.processor.grpc;
 
 import com.ignite.processor.interfaces.GrpcServerController;
 import io.grpc.*;
+import io.grpc.protobuf.services.ProtoReflectionService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -37,7 +38,8 @@ public class GrpcServerControllerImpl implements GrpcServerController {
                 .keepAliveTime(KEEPALIVE_TIME, TimeUnit.SECONDS)
                 .keepAliveTimeout(KEEPALIVE_TIMEOUT, TimeUnit.SECONDS)
                 .permitKeepAliveWithoutCalls(true)
-                .handshakeTimeout(HANDSHAKE_TIMEOUT, TimeUnit.SECONDS);
+                .handshakeTimeout(HANDSHAKE_TIMEOUT, TimeUnit.SECONDS)
+                .addService(ProtoReflectionService.newInstance());
         for (BindableService service : grpcServices) {
             serverBuilder.addService(service);
         }

@@ -62,6 +62,11 @@
             <artifactId>protobuf-java</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>io.grpc</groupId>
+            <artifactId>grpc-services</artifactId>
+        </dependency>
+
         <!-- Fulcrum Proto -->
         <dependency>
             <groupId>com.company.fulcrum</groupId>
