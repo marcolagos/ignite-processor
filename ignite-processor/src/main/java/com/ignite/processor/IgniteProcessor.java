@@ -1,5 +1,6 @@
 package com.ignite.processor;
 
+import com.ignite.processor.component.DaggerIgniteProcessingComponent;
 import com.ignite.processor.component.IgniteProcessingComponent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

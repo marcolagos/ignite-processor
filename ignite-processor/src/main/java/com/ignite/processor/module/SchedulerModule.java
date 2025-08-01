@@ -14,16 +14,27 @@ import javax.inject.Singleton;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
 
+import dagger.Module;
+import dagger.Provides;
+
+import javax.inject.Singleton;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+
 @Module
-public abstract class SchedulerModule {
+public class SchedulerModule {
 
-    @Binds
+    @Provides
     @Singleton
-    abstract Scheduler<Job> bindScheduler(ResourceManagedScheduler<Job> impl);
+    static Scheduler<Job> provideScheduler(ResourceManagedScheduler<Job> scheduler) {
+        return scheduler;
+    }
 
-    @Binds
+    @Provides
     @Singleton
-    abstract BlockingQueue<ExecutableTask<Job>> provideBlockingQueue(LinkedBlockingQueue<ExecutableTask<Job>> impl);
+    static BlockingQueue<ExecutableTask<Job>> provideBlockingQueue() {
+        return new LinkedBlockingQueue<>();
+    }
 
     @Provides
     @Singleton
