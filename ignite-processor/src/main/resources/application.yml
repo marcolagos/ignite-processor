@@ -1,10 +1,4 @@
 # Ignite Processor Configuration
-
-aws:
-  environment: dev
-  s3:
-    endpoint: http://localhost:4566
-
 grpc:
   server:
     port: 9090

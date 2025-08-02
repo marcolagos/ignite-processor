@@ -4,3 +4,35 @@ services:
     ports:
       - "8080:8080"  # HTTP port
       - "9090:9090"  # gRPC port
+    environment:
+      - AWS_ENDPOINT_URL_S3=http://localstack:4566
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_REGION=us-east-1
+    depends_on:
+      - localstack
+    networks:
+      - fulcrum-network
+
+  localstack:
+    image: localstack/localstack:latest
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3
+      - DEBUG=0
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_DEFAULT_REGION=us-east-1
+    volumes:
+      - localstack-data:/var/lib/localstack
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - fulcrum-network
+
+networks:
+  fulcrum-network:
+    driver: bridge
+
+volumes:
+  localstack-data:

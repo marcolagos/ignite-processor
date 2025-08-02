@@ -7,7 +7,6 @@ import lombok.Setter;
 @Setter
 public class AppConfig {
 
-    private AwsConfig aws;
     private GrpcConfig grpc;
     private JobConfig job;
     private FeatureConfig features;

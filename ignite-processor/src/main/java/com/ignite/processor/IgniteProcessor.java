@@ -11,6 +11,7 @@ public class IgniteProcessor {
     private static final Logger log = LoggerFactory.getLogger(IgniteProcessor.class);
 
     public static void main(String[] args) {
+        // Force early initialization of logging
         log.info("IgniteProcessor starting...");
         try {
             ConfigLoader configLoader = new ConfigLoader();
