@@ -15,37 +15,39 @@ import dagger.multibindings.IntoMap;
 import javax.inject.Singleton;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 @SuppressWarnings("unused")
 @Module
 public abstract class ParserModule {
 
     @Binds
-    @IntoMap
-    @FileTypeKey(FileType.PDF)
+    @Singleton
     abstract FileParser bindPdfParser(PdfFileParser impl);
 
     @Binds
-    @IntoMap
-    @FileTypeKey(FileType.DOCX)
+    @Singleton
     abstract FileParser bindDocxParser(DocxFileParser impl);
 
     @Binds
-    @IntoMap
-    @FileTypeKey(FileType.TXT)
+    @Singleton
     abstract FileParser bindTxtParser(TxtFileParser impl);
 
     @Provides
     @Singleton
     static Map<FileType, FileParser> provideParserMap(
             AppConfig appConfig,
-            Map<FileType, FileParser> allParsers
+            PdfFileParser pdfFileParser,
+            DocxFileParser docxFileParser,
+            TxtFileParser txtFileParser
     ) {
-        return allParsers.entrySet().stream()
-            .filter(entry -> appConfig.getFeatures().isParserEnabled(
-                    entry.getValue().getClass().getSimpleName()
-            ))
-            .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+        return Stream.of(pdfFileParser, docxFileParser, txtFileParser)
+            .filter(parser -> appConfig.getFeatures()
+                    .isParserEnabled(parser.getClass().getSimpleName()))
+            .collect(Collectors.toMap(
+                    FileParser::getSupportedType,
+                    parser -> parser
+            ));
     }
 }
 
