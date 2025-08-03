@@ -29,8 +29,9 @@ public class GrpcServerControllerImpl implements GrpcServerController {
     }
 
     public Server buildServer(List<BindableService> grpcServices, List<ServerInterceptor> interceptors) {
+        int maxMessageSize = serverConfig.getMaxMessageSize() * 1024 * 1024; // MB to bytes
         ServerBuilder<?> serverBuilder = ServerBuilder.forPort(serverConfig.getPort())
-                .maxInboundMessageSize(serverConfig.getMaxMessageSize())
+                .maxInboundMessageSize(maxMessageSize)
                 .keepAliveTime(serverConfig.getKeepalive(), TimeUnit.SECONDS)
                 .keepAliveTimeout(serverConfig.getKeepaliveTimeout(), TimeUnit.SECONDS)
                 .permitKeepAliveWithoutCalls(serverConfig.isKeepaliveWithoutCalls())

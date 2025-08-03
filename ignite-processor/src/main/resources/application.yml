@@ -1,8 +1,10 @@
 # Ignite Processor Configuration
 grpc:
+  mode:
+    ocr: true
   server:
     port: 9090
-    maxMessageSize: 10 # MB
+    maxMessageSize: 100 # MB
     keepalive: 30
     keepaliveTimeout: 5
     keepaliveWithoutCalls: true

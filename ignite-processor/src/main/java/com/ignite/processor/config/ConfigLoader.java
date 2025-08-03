@@ -45,6 +45,10 @@ public class ConfigLoader {
             logger.info("Configuration loaded successfully");
             validateConfig(loadedConfig);
             
+            if (loadedConfig.getFeatures() != null) {
+                loadedConfig.getFeatures().normalizeKeys();
+            }
+            
             return loadedConfig;
         } catch (IOException e) {
             throw new IllegalStateException("Failed to load configuration file: " + configFile, e);

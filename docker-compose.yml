@@ -1,14 +1,13 @@
 services:
-  fulcrum-parser:
+  ignite-processor:
     build: .
     ports:
       - "8080:8080"  # HTTP port
       - "9090:9090"  # gRPC port
     environment:
-      - AWS_ENDPOINT_URL_S3=http://localstack:4566
-      - AWS_ACCESS_KEY_ID=test
-      - AWS_SECRET_ACCESS_KEY=test
-      - AWS_REGION=us-east-1
+      - AWS_PROFILE=dev
+    volumes:
+      - ~/.aws:/root/.aws:ro
     depends_on:
       - localstack
     networks:

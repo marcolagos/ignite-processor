@@ -1,17 +1,16 @@
-# fulcrum-parser
+# Ignite Processor
 
-## Prerequisites
+Concurrent gRPC Server with job orchestration and text extraction. This service can be deployed in two different text-extraction modes: 
+- Document-based 
+- OCR-based
 
-- Java 21
-- Maven 3.9+
-- Docker (for containerization)
-- AWS credentials (for S3 access)
+The OCR mode is enabled by setting the environment variable `OCR_MODE=true`
 
-## GitHub Packages Configuration
+### Local Development
 
-To use the parser-proto dependency from GitHub Packages, configure your `~/.m2/settings.xml`:
-You can create a token that only has read permissions from Github Packages
+1. Create a token that has Github Packages read permissions to use internal dependencies from GitHub Packages:
 ```xml
+<!-- ~/.m2/settings.xml -->
 <settings>
   <servers>
     <server>
@@ -22,34 +21,7 @@ You can create a token that only has read permissions from Github Packages
   </servers>
 </settings>
 ```
+2. Run `./scripts/start-ignite.sh` and resolve any missing prerequisites to run locally.
+3. Test service with `./scripts/test-ignite.sh data/pdf/test.pdf --profile dev`
 
-## Building and Running
-
-```bash
-mvn clean package
-java -jar ignite-processor-1.0.0-SNAPSHOT.jar 
-
-docker build -t fulcrum-parser:latest .
-docker-compose up -d
-docker ps
-docker-compose logs -f fulcrum-parser
-curl http://localhost:8080/actuator/health
-docker-compose down
-# Other
-grpcurl -plaintext localhost:9090 list
-```
-
-```bash
-grpcurl -plaintext \
-  -proto parser.proto \
-  -import-path /Users/marco-fulcrum/Fulcrum/fulcrum-proto/src/main/proto/ \
-  -d '{"jobId": "test-123"}' \
-  localhost:9090 \
-  com.company.fulcrum.proto.parser.ParserService/ProcessJob
-```
-## Endpoints
-
-- HTTP REST: http://localhost:8080
-- gRPC: localhost:9090
-- Health: http://localhost:8080/actuator/health
-- Metrics: http://localhost:8080/actuator/metrics
+See [LOCAL.md](Local.md) for more information on local development and testing.

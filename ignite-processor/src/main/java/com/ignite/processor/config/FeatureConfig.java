@@ -3,7 +3,6 @@ package com.ignite.processor.config;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.annotation.PostConstruct;
 import java.util.Map;
 import java.util.stream.Collectors;
 import static com.ignite.processor.common.Constants.*;
@@ -23,7 +22,6 @@ public class FeatureConfig {
         private Map<String, Boolean> client;
     }
 
-    @PostConstruct
     public void normalizeKeys() {
         if (parsers != null) {
             parsers = transformKeys(parsers, PARSER_SUFFIX);
