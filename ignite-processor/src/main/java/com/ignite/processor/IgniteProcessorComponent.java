@@ -10,12 +10,10 @@ import javax.inject.Singleton;
 @Component(modules = {
         ConfigModule.class,
         ExecutorModule.class,
-        ParserModule.class,
-        SchedulerModule.class,
+        InterceptorModule.class,
+        OrchestrationModule.class,
         ProcessingModule.class,
         ServerModule.class,
-        InterceptorModule.class,
-        OrchestrationModule.class
 })
 public interface IgniteProcessorComponent {
     IgniteLifecycleManager getIgniteLifecycleManager();
