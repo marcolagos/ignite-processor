@@ -16,15 +16,15 @@ import java.util.concurrent.TimeUnit;
 
 @Singleton
 public class GrpcServerControllerImpl implements GrpcServerController {
-    
+
     private static final Logger log = LoggerFactory.getLogger(GrpcServerControllerImpl.class);
 
     private final ServerConfig.Grpc grpcConfig;
     private final Server server;
 
     @Inject
-    public GrpcServerControllerImpl(List<BindableService> grpcServices, List<ServerInterceptor> interceptors, AppConfig appConfig) {
-        this.grpcConfig = appConfig.getServer().getGrpc();
+    public GrpcServerControllerImpl(List<BindableService> grpcServices, List<ServerInterceptor> interceptors, ServerConfig serverConfig) {
+        this.grpcConfig = serverConfig.getGrpc();
         this.server = buildServer(grpcServices, interceptors);
     }
 
@@ -52,16 +52,6 @@ public class GrpcServerControllerImpl implements GrpcServerController {
     public void start() throws IOException {
         server.start();
         log.info("gRPC server started successfully on port {}", grpcConfig.getPort());
-        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-            log.info("Shutdown hook triggered, stopping gRPC server...");
-            try {
-                stop();
-            } catch (Exception e) {
-                log.error("Error during server shutdown", e);
-            }
-        }));
-
-        log.info("gRPC server is ready to accept connections on port {}", grpcConfig.getPort());
         log.info("Server services: {}", server.getServices());
     }
 

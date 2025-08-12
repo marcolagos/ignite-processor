@@ -3,9 +3,17 @@ package com.ignite.processor.interceptor;
 import io.grpc.*;
 import org.slf4j.MDC;
 
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
 import static com.ignite.processor.common.Constants.*;
 
+@Singleton
 public class TracingClientInterceptor implements ClientInterceptor {
+
+    @Inject
+    public TracingClientInterceptor() {
+    }
 
     @Override
     public <ReqT, RespT> ClientCall<ReqT, RespT> interceptCall(

@@ -2,6 +2,7 @@ package com.ignite.processor.module;
 
 import com.company.fulcrum.proto.common.FileType;
 import com.ignite.processor.config.AppConfig;
+import com.ignite.processor.config.ParsersConfig;
 import com.ignite.processor.interfaces.FileParser;
 import com.ignite.processor.interfaces.FileProvider;
 import com.ignite.processor.interfaces.FileParserService;
@@ -57,15 +58,14 @@ public abstract class ProcessingModule {
     @Provides
     @Singleton
     static Map<FileType, FileParser> provideParserMap(
-            AppConfig appConfig,
+            ParsersConfig parsersConfig,
             PdfFileParser pdfFileParser,
             DocxFileParser docxFileParser,
             TxtFileParser txtFileParser,
             OcrFileParser ocrFileParser
     ) {
         return Stream.of(pdfFileParser, docxFileParser, txtFileParser, ocrFileParser)
-                .filter(parser -> appConfig.getParsers()
-                        .isParserEnabled(parser.getClass().getSimpleName()))
+                .filter(parser -> parsersConfig.isParserEnabled(parser.getClass().getSimpleName()))
                 .collect(Collectors.toMap(
                         FileParser::getSupportedType,
                         parser -> parser

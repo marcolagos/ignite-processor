@@ -2,7 +2,7 @@ package com.ignite.processor.service;
 
 import com.company.fulcrum.proto.common.JobRequest;
 import com.ignite.processor.common.Job;
-import com.ignite.processor.config.AppConfig;
+import com.ignite.processor.config.JobConfig;
 import com.ignite.processor.interfaces.JobOrchestrationService;
 import com.ignite.processor.interfaces.JobProcessingService;
 import com.ignite.processor.interfaces.Scheduler;
@@ -23,13 +23,13 @@ public class JobOrchestrationServiceImpl implements JobOrchestrationService {
 
     private final Scheduler<Job> jobScheduler;
     private final JobProcessingService jobProcessingService;
-    private final AppConfig appConfig;
+    private final JobConfig jobConfig;
 
     @Inject
-    public JobOrchestrationServiceImpl(Scheduler<Job> scheduler, JobProcessingService jobProcessingService, AppConfig appConfig) {
+    public JobOrchestrationServiceImpl(Scheduler<Job> scheduler, JobProcessingService jobProcessingService, JobConfig jobConfig) {
         this.jobScheduler = scheduler;
         this.jobProcessingService = jobProcessingService;
-        this.appConfig = appConfig;
+        this.jobConfig = jobConfig;
     }
 
     @Override
@@ -55,7 +55,7 @@ public class JobOrchestrationServiceImpl implements JobOrchestrationService {
 
         this.jobScheduler.submitTask(task);
         return jobFuture
-                .orTimeout(appConfig.getJob().getTaskExecutionTimeoutSeconds(), TimeUnit.SECONDS)
+                .orTimeout(jobConfig.getTaskExecutionTimeoutSeconds(), TimeUnit.SECONDS)
                 .exceptionally(ex -> {
                     // always logs errors, no need to log within process job - just try/catch and throw
                     logger.error("Job failed: {}", ex.getMessage(), ex);

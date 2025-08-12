@@ -1,6 +1,8 @@
 package com.ignite.processor.module;
 
 import com.ignite.processor.config.AppConfig;
+import com.ignite.processor.config.FallbackConfig;
+import com.ignite.processor.config.ServerConfig;
 import com.ignite.processor.interceptor.GrpcExceptionInterceptor;
 import com.ignite.processor.interceptor.LoggingInterceptor;
 import com.ignite.processor.interceptor.TracingClientInterceptor;
@@ -45,7 +47,7 @@ public class InterceptorModule {
     @Provides
     @Singleton
     static List<ServerInterceptor> provideServerInterceptors(
-            AppConfig appConfig,
+            ServerConfig serverConfig,
             GrpcExceptionInterceptor grpcExceptionInterceptor,
             LoggingInterceptor loggingInterceptor,
             TracingInterceptor tracingInterceptor) {
@@ -55,7 +57,7 @@ public class InterceptorModule {
             loggingInterceptor,
             grpcExceptionInterceptor
         )
-        .filter(interceptor -> appConfig.getServer().isInterceptorEnabled(
+        .filter(interceptor -> serverConfig.isInterceptorEnabled(
             interceptor.getClass().getSimpleName()
         ))
         .toList();
@@ -63,11 +65,11 @@ public class InterceptorModule {
 
     @Provides
     @Singleton
-    static List<ClientInterceptor> provideClientInterceptors(AppConfig appConfig, TracingClientInterceptor tracingClientInterceptor) {
+    static List<ClientInterceptor> provideClientInterceptors(FallbackConfig fallbackConfig, TracingClientInterceptor tracingClientInterceptor) {
         return Stream.<ClientInterceptor>of(
             tracingClientInterceptor
         )
-        .filter(interceptor -> appConfig.getFallback().isClientInterceptorEnabled(
+        .filter(interceptor -> fallbackConfig.isClientInterceptorEnabled(
             interceptor.getClass().getSimpleName()
         ))
         .toList();
