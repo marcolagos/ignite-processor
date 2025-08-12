@@ -26,6 +26,6 @@ public class ConfigModule {
     @Provides
     @Singleton
     public ShutdownGracePeriodProvider provideShutdownGracePeriodProvider() {
-        return () -> appConfig.getGrpc().getServer().getShutdownGracePeriod();
+        return () -> appConfig.getServer().getGrpc().getShutdownGracePeriodSeconds();
     }
 }

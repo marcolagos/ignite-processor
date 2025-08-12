@@ -1,7 +1,7 @@
 package com.ignite.processor.service;
 
 import com.ignite.processor.common.Job;
-import com.ignite.processor.interfaces.DatabaseService;
+import com.ignite.processor.interfaces.FileProvider;
 import software.amazon.awssdk.core.ResponseInputStream;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.model.GetObjectRequest;
@@ -13,13 +13,13 @@ import java.io.ByteArrayOutputStream;
 import java.util.logging.Logger;
 
 @Singleton
-public class DatabaseServiceS3Impl implements DatabaseService {
-    private static final Logger logger = Logger.getLogger(DatabaseServiceS3Impl.class.getName());
+public class S3FileProvider implements FileProvider {
+    private static final Logger logger = Logger.getLogger(S3FileProvider.class.getName());
 
     private final S3Client s3Client;
 
     @Inject
-    public DatabaseServiceS3Impl() {
+    public S3FileProvider() {
         this.s3Client = S3Client.create();
     }
 

@@ -4,12 +4,17 @@ import com.ignite.processor.interfaces.ResourceManagerService;
 import com.ignite.processor.interfaces.Scheduler;
 import com.ignite.processor.qualifier.IoExecutor;
 import com.ignite.processor.common.ExecutableTask;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.inject.Inject;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.ExecutorService;
 
 public class ResourceManagedScheduler<T> implements Scheduler<T> {
+
+    private static final Logger logger = LoggerFactory.getLogger(ResourceManagedScheduler.class);
+
     private final BlockingQueue<ExecutableTask<T>> taskQueue;
     private final ResourceManagerService resourceManagerService;
     private final ExecutorService executor;
@@ -56,6 +61,8 @@ public class ResourceManagedScheduler<T> implements Scheduler<T> {
                 executor.submit(() -> executeTask(task));
             } catch (InterruptedException e) {
                 if (shutdown) break;
+            } catch (Exception e) {
+                logger.error("Unexpected error in dispatcher loop", e);
             }
         }
     }

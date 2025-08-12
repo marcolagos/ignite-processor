@@ -5,18 +5,22 @@ import com.ignite.processor.config.ConfigLoader;
 import com.ignite.processor.module.ConfigModule;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import com.ignite.processor.DaggerIgniteProcessorComponent;
 
 public class IgniteProcessor {
-    
+
     private static final Logger log = LoggerFactory.getLogger(IgniteProcessor.class);
 
     public static void main(String[] args) {
-        // Force early initialization of logging
         log.info("IgniteProcessor starting...");
         try {
-            ConfigLoader configLoader = new ConfigLoader();
+            boolean ocrMode = Boolean.parseBoolean(System.getenv("OCR_MODE"));
+            log.info("Starting in {} mode", ocrMode ? "OCR" : "Document");
+
+            ConfigLoader configLoader = ocrMode ? new ConfigLoader("application-ocr.yml") : new ConfigLoader();
             AppConfig config = configLoader.getConfig();
-            IgniteProcessingComponent component = DaggerIgniteProcessingComponent.builder()
+
+            IgniteProcessorComponent component = DaggerIgniteProcessorComponent.builder()
                     .configModule(new ConfigModule(config))
                     .build();
 

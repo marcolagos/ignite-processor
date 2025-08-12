@@ -13,16 +13,16 @@ import javax.inject.Singleton;
         ParserModule.class,
         SchedulerModule.class,
         ProcessingModule.class,
-        GrpcServerModule.class,
+        ServerModule.class,
         InterceptorModule.class,
         OrchestrationModule.class
 })
-public interface IgniteProcessingComponent {
+public interface IgniteProcessorComponent {
     IgniteLifecycleManager getIgniteLifecycleManager();
     
     @Component.Builder
     interface Builder {
         Builder configModule(ConfigModule configModule);
-        IgniteProcessingComponent build();
+        IgniteProcessorComponent build();
     }
 }

@@ -55,8 +55,7 @@ public class InterceptorModule {
             loggingInterceptor,
             grpcExceptionInterceptor
         )
-        .filter(interceptor -> appConfig.getFeatures().isInterceptorEnabled(
-            "server",
+        .filter(interceptor -> appConfig.getServer().isInterceptorEnabled(
             interceptor.getClass().getSimpleName()
         ))
         .toList();
@@ -68,8 +67,7 @@ public class InterceptorModule {
         return Stream.<ClientInterceptor>of(
             tracingClientInterceptor
         )
-        .filter(interceptor -> appConfig.getFeatures().isInterceptorEnabled(
-            "client",
+        .filter(interceptor -> appConfig.getFallback().isClientInterceptorEnabled(
             interceptor.getClass().getSimpleName()
         ))
         .toList();

@@ -1,32 +1,37 @@
-# Ignite Processor Configuration
-grpc:
-  mode:
-    ocr: true
-  server:
-    port: 9090
-    maxMessageSize: 100 # MB
-    keepalive: 30
-    keepaliveTimeout: 5
+server:
+  grpc:
+    port: 9091
+    maxMessageSizeMb: 100
+    keepaliveSeconds: 30
+    keepaliveTimeoutSeconds: 5
     keepaliveWithoutCalls: true
-    handshakeTimeout: 5
-    shutdownGracePeriod: 30
+    handshakeTimeoutSeconds: 5
+    shutdownGracePeriodSeconds: 30
+  interceptors:
+    grpcException: true
+    logging: true
+    tracing: true
 
 job:
-  taskExecutionTimeout: 300
-  maxFileSize: 100 # MB
+  maxFileSizeMb: 100
+  taskExecutionTimeoutSeconds: 600
 
-# features should match prefix of class name
-features:
-  parsers:
-    docx: true
-    pdf: true
-    txt: true
-  interceptors:
-    server:
-      grpcException: true
-      logging: true
-      tracing: true
-    client:
-      tracing: true
-  services:
-    job: true
+parsers:
+  docx: true
+  pdf: true
+  txt: true
+  ocr: false
+
+services:
+  job: true
+
+fallback:
+  enabled: true
+  minTextThreshold: 100
+  parser: remoteOcr
+  client:
+    grpc:
+      endpoint: localhost:9091
+      timeoutSeconds: 30
+      interceptors:
+        tracing: true

@@ -7,6 +7,6 @@ import lombok.Setter;
 @Setter
 public class JobConfig {
 
-    private int taskExecutionTimeout;
-    private int maxFileSize;
+    private int taskExecutionTimeoutSeconds;
+    private int maxFileSizeMb;
 }

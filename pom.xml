@@ -34,9 +34,10 @@
         <!-- Document processing versions -->
         <poi.version>5.4.1</poi.version>
         <pdfbox.version>3.0.3</pdfbox.version>
+        <tess4j.version>5.4.0</tess4j.version>
 
         <!-- Fulcrum Proto dependency placeholder -->
-        <fulcrum-proto.version>1.2.4</fulcrum-proto.version>
+        <fulcrum-proto.version>2.0.2</fulcrum-proto.version>
 
         <!-- Testing versions -->
         <assertj.version>3.26.3</assertj.version>
@@ -85,7 +86,7 @@
                 <artifactId>dagger</artifactId>
                 <version>${dagger.version}</version>
             </dependency>
-            
+
             <dependency>
                 <groupId>com.google.dagger</groupId>
                 <artifactId>dagger-compiler</artifactId>
@@ -100,14 +101,14 @@
                 <version>${lombok.version}</version>
                 <scope>provided</scope>
             </dependency>
-            
+
             <!-- Logging -->
             <dependency>
                 <groupId>org.slf4j</groupId>
                 <artifactId>slf4j-api</artifactId>
                 <version>${slf4j.version}</version>
             </dependency>
-            
+
             <dependency>
                 <groupId>ch.qos.logback</groupId>
                 <artifactId>logback-classic</artifactId>
@@ -189,19 +190,19 @@
                 <artifactId>poi</artifactId>
                 <version>${poi.version}</version>
             </dependency>
-            
+
             <dependency>
                 <groupId>org.apache.poi</groupId>
                 <artifactId>poi-ooxml</artifactId>
                 <version>${poi.version}</version>
             </dependency>
-            
+
             <dependency>
                 <groupId>org.apache.poi</groupId>
                 <artifactId>poi-scratchpad</artifactId>
                 <version>${poi.version}</version>
             </dependency>
-            
+
             <!-- PDFBox for PDF processing -->
             <dependency>
                 <groupId>org.apache.pdfbox</groupId>
@@ -213,6 +214,13 @@
                         <artifactId>commons-logging</artifactId>
                     </exclusion>
                 </exclusions>
+            </dependency>
+
+            <!-- Tesseract for OCR processing -->
+            <dependency>
+                <groupId>net.sourceforge.tess4j</groupId>
+                <artifactId>tess4j</artifactId>
+                <version>${tess4j.version}</version>
             </dependency>
 
             <!-- Fulcrum Proto -->
@@ -256,7 +264,7 @@
                 <artifactId>micrometer-registry-prometheus</artifactId>
                 <version>${micrometer.version}</version>
             </dependency>
-            
+
             <!-- Commons -->
             <dependency>
                 <groupId>org.apache.commons</groupId>
@@ -269,7 +277,7 @@
                 <artifactId>commons-io</artifactId>
                 <version>${commons-io.version}</version>
             </dependency>
-            
+
             <!-- WireMock -->
             <dependency>
                 <groupId>org.wiremock</groupId>
@@ -365,7 +373,7 @@
                         <forceCreation>true</forceCreation>
                     </configuration>
                 </plugin>
-                
+
                 <!-- Protobuf Maven Plugin -->
                 <plugin>
                     <groupId>org.xolstice.maven.plugins</groupId>
@@ -415,8 +423,7 @@
                                             <exclude>META-INF/MANIFEST.MF</exclude>
                                             <exclude>META-INF/versions/**</exclude>
                                             <exclude>META-INF/FastDoubleParser-*</exclude>
-                                            <exclude>COPYRIGHT.txt</exclude>
-                                            <exclude>LICENSE.txt</exclude>
+                                            <exclude>*.txt</exclude>
                                         </excludes>
                                     </filter>
                                     <filter>

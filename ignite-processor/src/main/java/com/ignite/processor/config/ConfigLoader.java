@@ -45,8 +45,20 @@ public class ConfigLoader {
             logger.info("Configuration loaded successfully");
             validateConfig(loadedConfig);
             
-            if (loadedConfig.getFeatures() != null) {
-                loadedConfig.getFeatures().normalizeKeys();
+            if (loadedConfig.getParsers() != null) {
+                loadedConfig.getParsers().normalizeKeys();
+            }
+
+            if (loadedConfig.getServices() != null) {
+                loadedConfig.getServices().normalizeKeys();
+            }
+            
+            if (loadedConfig.getServer() != null) {
+                loadedConfig.getServer().normalizeKeys();
+            }
+            
+            if (loadedConfig.getFallback() != null) {
+                loadedConfig.getFallback().normalizeKeys();
             }
             
             return loadedConfig;
@@ -60,16 +72,20 @@ public class ConfigLoader {
             throw new IllegalStateException("Configuration is null");
         }
 
-        if (config.getGrpc() == null || config.getGrpc().getServer() == null) {
-            throw new IllegalStateException("gRPC server configuration is missing");
+        if (config.getServer() == null || config.getServer().getGrpc() == null) {
+            throw new IllegalStateException("Server gRPC configuration is missing");
         }
 
         if (config.getJob() == null) {
             throw new IllegalStateException("job configuration is missing");
         }
 
-        if (config.getFeatures() == null) {
-            throw new IllegalStateException("features configuration is missing");
+        if (config.getServices() == null) {
+            throw new IllegalStateException("services configuration is missing");
+        }
+
+        if (config.getParsers() == null) {
+            throw new IllegalStateException("parsers configuration is missing");
         }
     }
 }

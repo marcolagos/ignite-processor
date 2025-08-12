@@ -15,7 +15,7 @@ import java.util.stream.Stream;
 
 @SuppressWarnings("unused")
 @Module
-public abstract class GrpcServerModule {
+public abstract class ServerModule {
     @Binds
     @Singleton
     abstract GrpcServerController bindGrpcServerManager(GrpcServerControllerImpl impl);
@@ -26,7 +26,7 @@ public abstract class GrpcServerModule {
         return Stream.<BindableService>of(
             jobGrpcService
         )
-        .filter(service -> appConfig.getFeatures().isServiceEnabled(
+        .filter(service -> appConfig.getServices().isServiceEnabled(
             service.getClass().getSimpleName()
         ))
         .toList();

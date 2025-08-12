@@ -6,8 +6,9 @@ import lombok.Setter;
 @Getter
 @Setter
 public class AppConfig {
-
-    private GrpcConfig grpc;
+    private ServerConfig server;
     private JobConfig job;
-    private FeatureConfig features;
+    private ParsersConfig parsers;
+    private ServicesConfig services;
+    private FallbackConfig fallback;
 }

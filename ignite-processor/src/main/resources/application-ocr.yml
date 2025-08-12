@@ -1,0 +1,29 @@
+server:
+  grpc:
+    port: 9091
+    maxMessageSizeMb: 100
+    keepaliveSeconds: 30
+    keepaliveTimeoutSeconds: 5
+    keepaliveWithoutCalls: true
+    handshakeTimeoutSeconds: 5
+    shutdownGracePeriodSeconds: 30
+  interceptors:
+    grpcException: true
+    logging: true
+    tracing: true
+
+job:
+  maxFileSizeMb: 100
+  taskExecutionTimeoutSeconds: 600
+
+parsers:
+  docx: false
+  pdf: false
+  txt: false
+  ocr: true
+
+services:
+  job: true
+
+fallback:
+  enabled: false

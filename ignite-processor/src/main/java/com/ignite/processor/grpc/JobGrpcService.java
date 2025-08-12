@@ -2,7 +2,7 @@ package com.ignite.processor.grpc;
 
 import com.company.fulcrum.proto.common.JobRequest;
 import com.company.fulcrum.proto.common.JobResponse;
-import com.company.fulcrum.proto.parser.ParserServiceGrpc;
+import com.company.fulcrum.proto.ignite.IgniteProcessorGrpc;
 import com.ignite.processor.common.Job;
 import com.ignite.processor.config.AppConfig;
 import com.ignite.processor.interfaces.JobOrchestrationService;
@@ -14,7 +14,7 @@ import javax.inject.Singleton;
 import java.util.concurrent.CompletableFuture;
 
 @Singleton
-public class JobGrpcService extends ParserServiceGrpc.ParserServiceImplBase {
+public class JobGrpcService extends IgniteProcessorGrpc.IgniteProcessorImplBase {
     
     private final JobOrchestrationService jobOrchestrationService;
     private final AppConfig appConfig;
@@ -27,12 +27,12 @@ public class JobGrpcService extends ParserServiceGrpc.ParserServiceImplBase {
 
     @Override
     public void processJob(JobRequest request, StreamObserver<JobResponse> responseObserver) {
-        long maxFileSizeBytes = appConfig.getJob().getMaxFileSize() * 1024L * 1024L; // MB to bytes
+        long maxFileSizeBytes = appConfig.getJob().getMaxFileSizeMb() * 1024L * 1024L; // MB to bytes
 
         if (request.getFileSizeBytes() > maxFileSizeBytes) {
             responseObserver.onError(
                     Status.INVALID_ARGUMENT
-                            .withDescription("File size exceeds max allowed limit of " + appConfig.getJob().getMaxFileSize() + " MB")
+                            .withDescription("File size exceeds max allowed limit of " + appConfig.getJob().getMaxFileSizeMb() + " MB")
                             .asRuntimeException()
             );
             return;

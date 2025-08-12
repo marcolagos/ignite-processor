@@ -1,11 +1,33 @@
 services:
-  ignite-processor:
+  # Document-based extraction service
+  ignite-document:
     build: .
+    container_name: ignite-processor
     ports:
       - "8080:8080"  # HTTP port
       - "9090:9090"  # gRPC port
     environment:
       - AWS_PROFILE=dev
+      - OCR_MODE=false
+      - GRPC_PORT=9090
+    volumes:
+      - ~/.aws:/root/.aws:ro
+    depends_on:
+      - localstack
+    networks:
+      - fulcrum-network
+
+  # OCR-based extraction service
+  ignite-ocr:
+    build: .
+    container_name: ocr-ignite-processor
+    ports:
+      - "8081:8080"  # HTTP port
+      - "9091:9090"  # gRPC port
+    environment:
+      - AWS_PROFILE=dev
+      - OCR_MODE=true
+      - GRPC_PORT=9090
     volumes:
       - ~/.aws:/root/.aws:ro
     depends_on:
