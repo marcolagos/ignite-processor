@@ -1,0 +1,86 @@
+package com.ignite.processor.fallback;
+
+import com.company.fulcrum.proto.common.JobRequest;
+import com.company.fulcrum.proto.common.JobResponse;
+import com.company.fulcrum.proto.ignite.IgniteProcessorGrpc;
+import com.ignite.processor.config.FallbackConfig;
+import io.grpc.ClientInterceptor;
+import io.grpc.ManagedChannel;
+import io.grpc.ManagedChannelBuilder;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import javax.inject.Inject;
+import javax.inject.Singleton;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+
+@Singleton
+public class GrpcFallbackProxy {
+
+    public interface JobRequestBuilder {
+        JobRequest build(JobRequest originalRequest);
+    }
+
+    private static final Logger logger = LoggerFactory.getLogger(GrpcFallbackProxy.class);
+
+    private final JobRequestBuilder jobRequestBuilder;
+    private final ManagedChannel channel;
+    private final IgniteProcessorGrpc.IgniteProcessorBlockingStub blockingStub;
+
+    @Inject
+    public GrpcFallbackProxy(
+            JobRequestBuilder jobRequestBuilder, 
+            FallbackConfig fallbackConfig,
+            List<ClientInterceptor> clientInterceptors) {
+        
+        this.jobRequestBuilder = jobRequestBuilder;
+        
+        String endpoint = System.getenv("GRPC_CLIENT_URL");
+        if (endpoint == null || endpoint.isEmpty()) {
+            throw new IllegalStateException("GRPC_CLIENT_URL environment variable must be set");
+        }
+        
+        logger.info("Configuring gRPC fallback proxy with endpoint: {}", endpoint);
+        
+        this.channel = ManagedChannelBuilder
+                .forTarget(endpoint)
+                .usePlaintext()
+                .build();
+        
+        IgniteProcessorGrpc.IgniteProcessorBlockingStub stub = IgniteProcessorGrpc
+                .newBlockingStub(channel)
+                .withDeadlineAfter(fallbackConfig.getClient().getGrpc().getTimeoutSeconds(), TimeUnit.SECONDS);
+        
+        for (ClientInterceptor interceptor : clientInterceptors) {
+            stub = stub.withInterceptors(interceptor);
+            logger.info("Applied client interceptor: {}", interceptor.getClass().getSimpleName());
+        }
+        
+        this.blockingStub = stub;
+    }
+
+    public String forward(JobRequest originalRequest) {
+        try {
+            JobRequest modifiedRequest = jobRequestBuilder.build(originalRequest);
+            JobResponse response = blockingStub.processJob(modifiedRequest);
+
+            if (!response.getSuccess()) {
+                throw new RuntimeException("Fallback service failed: " + response.getFailureReason());
+            }
+            return response.getText();
+        } catch (Exception e) {
+            logger.error("gRPC fallback request failed for job {}", originalRequest.getJobId(), e);
+            throw new RuntimeException("gRPC fallback request failed", e);
+        }
+    }
+
+    public void shutdown() {
+        try {
+            channel.shutdown().awaitTermination(5, TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            logger.error("Error shutting down gRPC fallback channel", e);
+            channel.shutdownNow();
+        }
+    }
+}

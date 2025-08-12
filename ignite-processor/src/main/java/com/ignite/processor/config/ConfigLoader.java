@@ -73,7 +73,7 @@ public class ConfigLoader {
         }
 
         if (config.getServer() == null || config.getServer().getGrpc() == null) {
-            throw new IllegalStateException("Server gRPC configuration is missing");
+            throw new IllegalStateException("server gRPC configuration is missing");
         }
 
         if (config.getJob() == null) {

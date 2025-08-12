@@ -17,9 +17,6 @@ job:
   taskExecutionTimeoutSeconds: 600
 
 parsers:
-  docx: false
-  pdf: false
-  txt: false
   ocr: true
 
 services:

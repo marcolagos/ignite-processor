@@ -29,8 +29,7 @@ public class FileParserServiceImpl implements FileParserService {
     }
 
     @Override
-    public CompletableFuture<String> parseFile(Job job, byte[] fileData) {
-        FileType fileType = job.getJobRequest().getFileType();
+    public CompletableFuture<String> parseFile(FileType fileType, byte[] fileData) {
         FileParser parser = parserMap.get(fileType);
         if (parser == null) {
             return CompletableFuture.failedFuture(

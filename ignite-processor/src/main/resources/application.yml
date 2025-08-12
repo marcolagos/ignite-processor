@@ -1,6 +1,5 @@
 server:
   grpc:
-    port: 9091
     maxMessageSizeMb: 100
     keepaliveSeconds: 30
     keepaliveTimeoutSeconds: 5
@@ -28,10 +27,9 @@ services:
 fallback:
   enabled: true
   minTextThreshold: 100
-  parser: remoteOcr
+  builder: ocr
   client:
     grpc:
-      endpoint: localhost:9091
       timeoutSeconds: 30
-      interceptors:
-        tracing: true
+    interceptors:
+      tracing: true

@@ -66,6 +66,10 @@ public class InterceptorModule {
     @Provides
     @Singleton
     static List<ClientInterceptor> provideClientInterceptors(FallbackConfig fallbackConfig, TracingClientInterceptor tracingClientInterceptor) {
+        if (!fallbackConfig.isEnabled() || fallbackConfig.getClient() == null) {
+            return List.of();
+        }
+        
         return Stream.<ClientInterceptor>of(
             tracingClientInterceptor
         )

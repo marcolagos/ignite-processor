@@ -23,6 +23,7 @@ public final class Constants {
     public static final String SERVICE_SUFFIX = "GrpcService";
     public static final String SERVER_INTERCEPTOR_SUFFIX = "Interceptor";
     public static final String CLIENT_INTERCEPTOR_SUFFIX = "ClientInterceptor";
+    public static final String REQUEST_BUILDER_SUFFIX = "JobRequestBuilder";
 
     public static final double PDF_MULTIPLIER = 10.0;
     public static final double DOCX_MULTIPLIER = 5.0;

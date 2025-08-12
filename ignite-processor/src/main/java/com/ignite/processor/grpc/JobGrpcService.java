@@ -50,7 +50,7 @@ public class JobGrpcService extends IgniteProcessorGrpc.IgniteProcessorImplBase 
                 JobResponse response = JobResponse.newBuilder()
                         .setJobId(job.getJobRequest().getJobId())
                         .setProcessingTimeSeconds(job.getProcessingTime())
-                        .setText(job.getExtractedText())
+                        .setText(job.getText())
                         .setSuccess(true)
                         .build();
                 responseObserver.onNext(response);

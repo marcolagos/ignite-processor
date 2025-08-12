@@ -18,7 +18,6 @@ public class ServerConfig {
     @Getter
     @Setter
     public static class Grpc {
-        private int port;
         private int maxMessageSizeMb;
         private int keepaliveSeconds;
         private int keepaliveTimeoutSeconds;

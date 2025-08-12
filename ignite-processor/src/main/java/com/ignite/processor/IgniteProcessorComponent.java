@@ -10,6 +10,7 @@ import javax.inject.Singleton;
 @Component(modules = {
         ConfigModule.class,
         ExecutorModule.class,
+        FallbackModule.class,
         InterceptorModule.class,
         OrchestrationModule.class,
         ProcessingModule.class,

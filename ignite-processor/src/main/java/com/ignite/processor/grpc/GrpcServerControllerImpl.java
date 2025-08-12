@@ -29,8 +29,14 @@ public class GrpcServerControllerImpl implements GrpcServerController {
     }
 
     public Server buildServer(List<BindableService> grpcServices, List<ServerInterceptor> interceptors) {
+        String portStr = System.getenv("GRPC_SERVER_PORT");
+        if (portStr == null || portStr.isEmpty()) {
+            throw new IllegalStateException("GRPC_SERVER_PORT environment variable must be set");
+        }
+        int port = Integer.parseInt(portStr);
+        
         int maxMessageSize = grpcConfig.getMaxMessageSizeMb() * 1024 * 1024; // MB to bytes
-        ServerBuilder<?> serverBuilder = ServerBuilder.forPort(grpcConfig.getPort())
+        ServerBuilder<?> serverBuilder = ServerBuilder.forPort(port)
                 .maxInboundMessageSize(maxMessageSize)
                 .keepAliveTime(grpcConfig.getKeepaliveSeconds(), TimeUnit.SECONDS)
                 .keepAliveTimeout(grpcConfig.getKeepaliveTimeoutSeconds(), TimeUnit.SECONDS)
@@ -51,7 +57,7 @@ public class GrpcServerControllerImpl implements GrpcServerController {
     @Override
     public void start() throws IOException {
         server.start();
-        log.info("gRPC server started successfully on port {}", grpcConfig.getPort());
+        log.info("gRPC server started successfully on port {}", server.getPort());
         log.info("Server services: {}", server.getServices());
     }
 

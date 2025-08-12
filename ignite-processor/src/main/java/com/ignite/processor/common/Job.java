@@ -20,7 +20,7 @@ public class Job {
     private long processingEndTime;
 
     @Getter @Setter
-    private String extractedText;
+    private String text;
 
     @Getter @Setter
     private boolean ocrFlag;
