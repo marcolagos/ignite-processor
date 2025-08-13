@@ -210,8 +210,17 @@ check_all_prerequisites() {
         echo -e "$INSTALL_COMMANDS"
         
         for profile in "${aws_profiles[@]}"; do
-            if ! grep -q "\[profile $profile\]" ~/.aws/config 2>/dev/null && ! grep -q "\[$profile\]" ~/.aws/config 2>/dev/null; then
-                if [ "$profile" = "dev" ]; then
+            local show_setup=false
+            
+            if [ ! -f ~/.aws/config ] || [ ! -f ~/.aws/credentials ]; then
+                show_setup=true
+            elif ! grep -q "\[profile $profile\]" ~/.aws/config 2>/dev/null && ! grep -q "\[$profile\]" ~/.aws/config 2>/dev/null; then
+                show_setup=true
+            elif ! grep -q "\[$profile\]" ~/.aws/credentials 2>/dev/null; then
+                show_setup=true
+            fi
+            
+            if [ "$show_setup" = true ] && [ "$profile" = "dev" ]; then
                     echo ""
                     echo "For local development setup, run the following commands:"
                     echo ""
@@ -229,9 +238,8 @@ check_all_prerequisites() {
                     echo "aws_access_key_id = test"
                     echo "aws_secret_access_key = test"
                     echo -e "EOF${NC}"
-                else
-                    echo "To set up AWS profile '$profile', configure ~/.aws/config and ~/.aws/credentials with "
-                fi
+            elif [ "$show_setup" = true ]; then
+                echo "To set up AWS profile '$profile', configure ~/.aws/config and ~/.aws/credentials"
             fi
         done
         

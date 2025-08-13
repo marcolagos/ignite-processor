@@ -1,7 +1,7 @@
 # Ignite Processor
 
 Concurrent gRPC Server with job orchestration and text extraction. This service can be deployed in two different text-extraction modes: 
-- Document-based 
+- Text-based (default)
 - OCR-based
 
 The OCR mode is enabled by setting the environment variable `OCR_MODE=true`
@@ -21,7 +21,35 @@ The OCR mode is enabled by setting the environment variable `OCR_MODE=true`
   </servers>
 </settings>
 ```
-2. Run `./scripts/start-ignite.sh` and resolve any missing prerequisites to run locally.
-3. Test service with `./scripts/test-ignite.sh data/pdf/test.pdf --profile dev`
+2. Run `./scripts/start-ignite.sh` and resolve any missing prerequisites to run locally. Or run locally:
+```bash
+mvn clean package
+java -jar ./ignite-processor/target/ignite-processor-1.0.0-SNAPSHOT.jar
+```
 
-See [LOCAL.md](Local.md) for more information on local development and testing.
+3. Test the service by editing `test_config.json` and running `test_ignite.py`
+
+### Useful commands
+
+```bash
+# List gRPC services 
+grpcurl -plaintext localhost:9090 list
+
+# Check what's using the port
+lsof -i :9090
+lsof -i :4566
+
+# Kill the processes if needed
+kill -9 <PID>
+
+# Docker(compose)
+docker-compose up -d
+docker ps
+docker-compose logs localstack
+docker-compose logs -f fulcrum-parser
+docker-compose restart localstack
+docker-compose down
+
+# AWS CLI
+aws --endpoint-url=http://localhost:4566 s3 ls
+```

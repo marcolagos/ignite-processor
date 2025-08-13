@@ -1,59 +1,59 @@
 services:
-  # Document-based extraction service
-  ignite-document:
-    build: .
-    container_name: ignite-processor
-    ports:
-      - "8080:8080"  # HTTP port
-      - "9090:9090"  # gRPC port
-    environment:
-      - AWS_PROFILE=dev
-      - OCR_MODE=false
-      - GRPC_PORT=9090
-    volumes:
-      - ~/.aws:/root/.aws:ro
-    depends_on:
-      - localstack
-    networks:
-      - fulcrum-network
-
-  # OCR-based extraction service
-  ignite-ocr:
-    build: .
-    container_name: ocr-ignite-processor
-    ports:
-      - "8081:8080"  # HTTP port
-      - "9091:9090"  # gRPC port
-    environment:
-      - AWS_PROFILE=dev
-      - OCR_MODE=true
-      - GRPC_PORT=9090
-    volumes:
-      - ~/.aws:/root/.aws:ro
-    depends_on:
-      - localstack
-    networks:
-      - fulcrum-network
-
   localstack:
     image: localstack/localstack:latest
+    container_name: ignite-localstack
     ports:
       - "4566:4566"
     environment:
       - SERVICES=s3
       - DEBUG=0
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ignite-network
+
+  ignite-processor-ocr:
+    build: .
+    container_name: ignite-processor-ocr
+    ports:
+      - "9091:9091"
+    environment:
+      - GRPC_SERVER_PORT=9091
+      - OCR_MODE=true
       - AWS_ACCESS_KEY_ID=test
       - AWS_SECRET_ACCESS_KEY=test
-      - AWS_DEFAULT_REGION=us-east-1
-    volumes:
-      - localstack-data:/var/lib/localstack
-      - /var/run/docker.sock:/var/run/docker.sock
+      - AWS_REGION=us-east-1
+      - AWS_ENDPOINT_URL=http://localstack:4566
+    depends_on:
+      localstack:
+        condition: service_healthy
     networks:
-      - fulcrum-network
+      - ignite-network
+
+  ignite-processor:
+    build: .
+    container_name: ignite-processor
+    ports:
+      - "9090:9090"
+    environment:
+      - GRPC_SERVER_PORT=9090
+      - OCR_MODE=false
+      - GRPC_CLIENT_URL=ignite-processor-ocr:9091
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      - AWS_REGION=us-east-1
+      - AWS_ENDPOINT_URL=http://localstack:4566
+    depends_on:
+      localstack:
+        condition: service_healthy
+      ignite-processor-ocr:
+        condition: service_started
+    networks:
+      - ignite-network
 
 networks:
-  fulcrum-network:
+  ignite-network:
     driver: bridge
-
-volumes:
-  localstack-data:

@@ -10,6 +10,7 @@ import dagger.Provides;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import javax.annotation.Nullable;
 import javax.inject.Singleton;
 import java.util.Map;
 import java.util.HashMap;
@@ -31,9 +32,15 @@ public class FallbackModule {
     
     @Provides
     @Singleton
+    @Nullable
     static GrpcFallbackProxy.JobRequestBuilder provideJobRequestBuilder(
             FallbackConfig fallbackConfig,
             Map<String, GrpcFallbackProxy.JobRequestBuilder> builders) {
+
+        if (!fallbackConfig.isEnabled()) {
+            logger.debug("Fallback is disabled, returning null JobRequestBuilder");
+            return null;
+        }
 
         String builderName = fallbackConfig.getBuilder();
         GrpcFallbackProxy.JobRequestBuilder builder = builders.get(builderName);

@@ -10,6 +10,7 @@ import io.grpc.ManagedChannelBuilder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import javax.annotation.Nullable;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import java.util.List;
@@ -31,12 +32,19 @@ public class GrpcFallbackProxy implements FallbackProxy {
 
     @Inject
     public GrpcFallbackProxy(
-            JobRequestBuilder jobRequestBuilder, 
+            @Nullable JobRequestBuilder jobRequestBuilder, 
             FallbackConfig fallbackConfig,
             List<ClientInterceptor> clientInterceptors) {
         
         this.jobRequestBuilder = jobRequestBuilder;
         this.fallbackConfig = fallbackConfig;
+        
+        if (!fallbackConfig.isEnabled()) {
+            logger.debug("Fallback is disabled, skipping gRPC channel initialization");
+            this.channel = null;
+            this.blockingStub = null;
+            return;
+        }
         
         String endpoint = System.getenv("GRPC_CLIENT_URL");
         if (endpoint == null || endpoint.isEmpty()) {

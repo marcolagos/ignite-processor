@@ -16,13 +16,15 @@ job:
   taskExecutionTimeoutSeconds: 600
 
 parsers:
-  docx: true
-  pdf: true
-  txt: true
-  ocr: false
+  parsers:
+    docx: true
+    pdf: true
+    txt: true
+    ocr: false
 
 services:
-  job: true
+  services:
+    job: true
 
 fallback:
   enabled: true

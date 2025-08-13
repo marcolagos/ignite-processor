@@ -1,6 +1,5 @@
 server:
   grpc:
-    port: 9091
     maxMessageSizeMb: 100
     keepaliveSeconds: 30
     keepaliveTimeoutSeconds: 5
@@ -17,10 +16,12 @@ job:
   taskExecutionTimeoutSeconds: 600
 
 parsers:
-  ocr: true
+  parsers:
+    ocr: true
 
 services:
-  job: true
+  services:
+    job: true
 
 fallback:
   enabled: false

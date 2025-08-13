@@ -1,0 +1,108 @@
+{
+  "aws": {
+    "profile": "dev",
+    "region": "us-east-1",
+    "endpoint_url": "http://localhost:4566",
+    "credentials": {
+      "access_key_id": "test",
+      "secret_access_key": "test"
+    }
+  },
+  "s3": {
+    "bucket": "test-bucket",
+    "key_prefix": "test-uploads",
+    "create_bucket_if_missing": true
+  },
+  "grpc": {
+    "host": "localhost",
+    "port": 9090,
+    "service": "com.company.fulcrum.proto.ignite.IgniteProcessor",
+    "method": "processJob",
+    "timeout_seconds": 30,
+    "use_tls": false
+  },
+  "test_files": [
+    {
+      "name": "PDF Test",
+      "patterns": [
+        "data/pdf/*.pdf"
+      ],
+      "enabled": false
+    },
+    {
+      "name": "DOCX Test",
+      "patterns": [
+        "data/docx/*.docx"
+      ],
+      "enabled": false
+    },
+    {
+      "name": "Text Test",
+      "patterns": [
+        "data/txt/*.txt"
+      ],
+      "enabled": false
+    },
+    {
+      "name": "Image/OCR Test",
+      "patterns": [
+        "data/images/*.jpg",
+        "data/images/*.jpeg",
+        "data/images/*.png",
+        "data/images/*.tiff"
+      ],
+      "enabled": false
+    },
+    {
+      "name": "PowerPoint Test",
+      "patterns": [
+        "data/pptx/*.pptx"
+      ],
+      "enabled": false
+    },
+    {
+      "name": "All Documents",
+      "patterns": [
+        "data/**/*.pdf",
+        "data/**/*.docx",
+        "data/**/*.txt",
+        "data/**/*.pptx"
+      ],
+      "enabled": false
+    }
+  ],
+  "options": {
+    "cleanup_s3_after_test": false,
+    "parallel_execution": false,
+    "max_parallel_tests": 5,
+    "verbose": true,
+    "debug": false,
+    "dry_run": false,
+    "continue_on_failure": true,
+    "generate_job_id_prefix": "test",
+    "save_results_to_file": true,
+    "results_output_dir": "test-results"
+  },
+  "overrides": {
+    "ocr_mode": {
+      "grpc": {
+        "port": 9091
+      },
+      "options": {
+        "generate_job_id_prefix": "ocr-test"
+      }
+    },
+    "production": {
+      "aws": {
+        "profile": "default",
+        "endpoint_url": null
+      },
+      "s3": {
+        "bucket": "production-bucket"
+      },
+      "grpc": {
+        "use_tls": true
+      }
+    }
+  }
+}
