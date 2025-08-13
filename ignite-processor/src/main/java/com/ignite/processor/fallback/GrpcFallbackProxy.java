@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 @Singleton
-public class GrpcFallbackProxy {
+public class GrpcFallbackProxy implements FallbackProxy {
 
     public interface JobRequestBuilder {
         JobRequest build(JobRequest originalRequest);
@@ -62,6 +62,7 @@ public class GrpcFallbackProxy {
         this.blockingStub = stub;
     }
 
+    @Override
     public String forward(JobRequest originalRequest) {
         try {
             JobRequest modifiedRequest = jobRequestBuilder.build(originalRequest);
@@ -77,6 +78,7 @@ public class GrpcFallbackProxy {
         }
     }
 
+    @Override
     public void shutdown() {
         try {
             int gracePeriod = fallbackConfig.getClient() != null && 

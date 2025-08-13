@@ -1,7 +1,9 @@
 package com.ignite.processor.module;
 
 import com.ignite.processor.config.FallbackConfig;
+import com.ignite.processor.fallback.FallbackProxy;
 import com.ignite.processor.fallback.GrpcFallbackProxy;
+import com.ignite.processor.fallback.NoOpFallbackProxy;
 import com.ignite.processor.fallback.OcrJobRequestBuilder;
 import dagger.Module;
 import dagger.Provides;
@@ -43,5 +45,21 @@ public class FallbackModule {
         }
         logger.info("gRPC client using request builder: {}", builder.getClass().getSimpleName());
         return builder;
+    }
+    
+    @Provides
+    @Singleton
+    static FallbackProxy provideFallbackProxy(
+            FallbackConfig fallbackConfig,
+            GrpcFallbackProxy grpcFallbackProxy,
+            NoOpFallbackProxy noOpFallbackProxy) {
+        
+        if (fallbackConfig.isEnabled()) {
+            logger.info("Fallback is enabled, using GrpcFallbackProxy");
+            return grpcFallbackProxy;
+        } else {
+            logger.info("Fallback is disabled, using NoOpFallbackProxy");
+            return noOpFallbackProxy;
+        }
     }
 }
