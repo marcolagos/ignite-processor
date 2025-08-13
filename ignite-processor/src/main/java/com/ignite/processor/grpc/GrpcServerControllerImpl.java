@@ -1,6 +1,5 @@
 package com.ignite.processor.grpc;
 
-import com.ignite.processor.config.AppConfig;
 import com.ignite.processor.config.ServerConfig;
 import com.ignite.processor.interfaces.GrpcServerController;
 import io.grpc.*;
@@ -90,18 +89,5 @@ public class GrpcServerControllerImpl implements GrpcServerController {
             log.info("Waiting for gRPC server termination...");
             server.awaitTermination();
         }
-    }
-
-    @Override
-    public boolean isRunning() {
-        return server != null && !server.isShutdown() && !server.isTerminated();
-    }
-
-    @Override
-    public int getPort() {
-        if (isRunning()) {
-            return server.getPort();
-        }
-        return -1;
     }
 }

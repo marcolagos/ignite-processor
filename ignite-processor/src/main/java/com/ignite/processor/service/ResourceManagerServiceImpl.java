@@ -65,19 +65,4 @@ public class ResourceManagerServiceImpl implements ResourceManagerService {
             lock.unlock();
         }
     }
-
-    @Override
-    public long getAvailableMemory() {
-        lock.lock();
-        try {
-            return availableMemory;
-        } finally {
-            lock.unlock();
-        }
-    }
-
-    @Override
-    public long getTotalMemory() {
-        return maxMemory;
-    }
 }

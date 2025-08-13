@@ -1,6 +1,5 @@
 package com.ignite.processor.module;
 
-import com.ignite.processor.config.AppConfig;
 import com.ignite.processor.config.FallbackConfig;
 import com.ignite.processor.config.ServerConfig;
 import com.ignite.processor.interceptor.GrpcExceptionInterceptor;

@@ -10,7 +10,7 @@ import static com.ignite.processor.common.Constants.SERVER_INTERCEPTOR_SUFFIX;
 
 @Getter
 @Setter
-public class ServerConfig {
+public class ServerConfig implements BaseConfig {
     
     private Grpc grpc;
     private Map<String, Boolean> interceptors;
@@ -33,5 +33,15 @@ public class ServerConfig {
     public boolean isInterceptorEnabled(String interceptorClassName) {
         return interceptors != null && 
                interceptors.getOrDefault(interceptorClassName.toLowerCase(), false);
+    }
+    
+    @Override
+    public void validateConfig() {
+        assert grpc != null : "gRPC configuration is required";
+        assert grpc.getMaxMessageSizeMb() > 0 : "Maximum message size must be positive";
+        assert grpc.getKeepaliveSeconds() > 0 : "Keep-alive seconds must be positive";
+        assert grpc.getKeepaliveTimeoutSeconds() > 0 : "Keep-alive timeout must be positive";
+        assert grpc.getHandshakeTimeoutSeconds() > 0 : "Handshake timeout must be positive";
+        assert grpc.getShutdownGracePeriodSeconds() >= 0 : "Shutdown grace period must be non-negative";
     }
 }

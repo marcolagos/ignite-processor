@@ -10,8 +10,8 @@ import static com.ignite.processor.common.Constants.REQUEST_BUILDER_SUFFIX;
 
 @Getter
 @Setter
-public class FallbackConfig {
-
+public class FallbackConfig implements BaseConfig {
+    
     private boolean enabled;
     private int minTextThreshold;
     private String builder;
@@ -27,6 +27,7 @@ public class FallbackConfig {
         @Setter
         public static class Grpc {
             private int timeoutSeconds;
+            private int shutdownGracePeriodSeconds;
         }
 
         public void normalizeKeys() {
@@ -50,5 +51,17 @@ public class FallbackConfig {
 
     public boolean isClientInterceptorEnabled(String interceptorClassName) {
         return client != null && client.isInterceptorEnabled(interceptorClassName);
+    }
+    
+    @Override
+    public void validateConfig() {
+        if (enabled) {
+            assert builder != null && !builder.isEmpty() : "Fallback builder must be specified when fallback is enabled";
+            assert minTextThreshold >= 0 : "Minimum text threshold must be non-negative";
+            if (client != null && client.getGrpc() != null) {
+                assert client.getGrpc().getTimeoutSeconds() > 0 : "Client gRPC timeout must be positive";
+                assert client.getGrpc().getShutdownGracePeriodSeconds() > 0 : "Client gRPC shutdown grace period must be positive";
+            }
+        }
     }
 }

@@ -25,6 +25,7 @@ public class GrpcFallbackProxy {
     private static final Logger logger = LoggerFactory.getLogger(GrpcFallbackProxy.class);
 
     private final JobRequestBuilder jobRequestBuilder;
+    private final FallbackConfig fallbackConfig;
     private final ManagedChannel channel;
     private final IgniteProcessorGrpc.IgniteProcessorBlockingStub blockingStub;
 
@@ -35,6 +36,7 @@ public class GrpcFallbackProxy {
             List<ClientInterceptor> clientInterceptors) {
         
         this.jobRequestBuilder = jobRequestBuilder;
+        this.fallbackConfig = fallbackConfig;
         
         String endpoint = System.getenv("GRPC_CLIENT_URL");
         if (endpoint == null || endpoint.isEmpty()) {
@@ -77,7 +79,12 @@ public class GrpcFallbackProxy {
 
     public void shutdown() {
         try {
-            channel.shutdown().awaitTermination(5, TimeUnit.SECONDS);
+            int gracePeriod = fallbackConfig.getClient() != null && 
+                             fallbackConfig.getClient().getGrpc() != null ? 
+                             fallbackConfig.getClient().getGrpc().getShutdownGracePeriodSeconds() : 5;
+            
+            logger.info("Shutting down gRPC fallback channel with {} second grace period", gracePeriod);
+            channel.shutdown().awaitTermination(gracePeriod, TimeUnit.SECONDS);
         } catch (InterruptedException e) {
             logger.error("Error shutting down gRPC fallback channel", e);
             channel.shutdownNow();

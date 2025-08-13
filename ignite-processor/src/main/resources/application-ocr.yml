@@ -24,3 +24,7 @@ services:
 
 fallback:
   enabled: false
+  client:
+    grpc:
+      timeoutSeconds: 30
+      shutdownGracePeriodSeconds: 5

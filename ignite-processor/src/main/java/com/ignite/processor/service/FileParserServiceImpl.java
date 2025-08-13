@@ -1,7 +1,6 @@
 package com.ignite.processor.service;
 
 import com.company.fulcrum.proto.common.FileType;
-import com.ignite.processor.common.Job;
 import com.ignite.processor.interfaces.FileParser;
 import com.ignite.processor.interfaces.FileParserService;
 import com.ignite.processor.qualifier.CpuExecutor;
@@ -11,11 +10,9 @@ import javax.inject.Singleton;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
-import java.util.logging.Logger;
 
 @Singleton
 public class FileParserServiceImpl implements FileParserService {
-    private static final Logger logger = Logger.getLogger(FileParserServiceImpl.class.getName());
 
     private final Map<FileType, FileParser> parserMap;
     private final ExecutorService executor;

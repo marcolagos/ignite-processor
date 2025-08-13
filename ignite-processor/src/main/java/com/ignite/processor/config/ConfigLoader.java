@@ -43,7 +43,6 @@ public class ConfigLoader {
             AppConfig loadedConfig = yaml.load(inputStream);
             
             logger.info("Configuration loaded successfully");
-            validateConfig(loadedConfig);
             
             if (loadedConfig.getParsers() != null) {
                 loadedConfig.getParsers().normalizeKeys();
@@ -61,6 +60,8 @@ public class ConfigLoader {
                 loadedConfig.getFallback().normalizeKeys();
             }
             
+            validateConfig(loadedConfig);
+            
             return loadedConfig;
         } catch (IOException e) {
             throw new IllegalStateException("Failed to load configuration file: " + configFile, e);
@@ -71,21 +72,13 @@ public class ConfigLoader {
         if (config == null) {
             throw new IllegalStateException("Configuration is null");
         }
-
-        if (config.getServer() == null || config.getServer().getGrpc() == null) {
-            throw new IllegalStateException("server gRPC configuration is missing");
-        }
-
-        if (config.getJob() == null) {
-            throw new IllegalStateException("job configuration is missing");
-        }
-
-        if (config.getServices() == null) {
-            throw new IllegalStateException("services configuration is missing");
-        }
-
-        if (config.getParsers() == null) {
-            throw new IllegalStateException("parsers configuration is missing");
+        
+        try {
+            config.validateConfig();
+            logger.info("Configuration validation successful");
+        } catch (AssertionError e) {
+            logger.error("Configuration validation failed: {}", e.getMessage());
+            throw new IllegalStateException("Configuration validation failed: " + e.getMessage(), e);
         }
     }
 }

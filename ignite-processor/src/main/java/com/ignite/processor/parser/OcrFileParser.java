@@ -1,7 +1,6 @@
 package com.ignite.processor.parser;
 
 import com.company.fulcrum.proto.common.FileType;
-import com.ignite.processor.config.AppConfig;
 import com.ignite.processor.interfaces.FileParser;
 import net.sourceforge.tess4j.ITesseract;
 import net.sourceforge.tess4j.Tesseract;

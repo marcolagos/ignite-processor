@@ -1,7 +1,6 @@
 package com.ignite.processor.module;
 
 import com.company.fulcrum.proto.common.FileType;
-import com.ignite.processor.config.AppConfig;
 import com.ignite.processor.config.ParsersConfig;
 import com.ignite.processor.interfaces.FileParser;
 import com.ignite.processor.interfaces.FileProvider;

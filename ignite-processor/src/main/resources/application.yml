@@ -31,5 +31,6 @@ fallback:
   client:
     grpc:
       timeoutSeconds: 30
+      shutdownGracePeriodSeconds: 30
     interceptors:
       tracing: true

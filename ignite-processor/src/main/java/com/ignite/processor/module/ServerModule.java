@@ -1,6 +1,5 @@
 package com.ignite.processor.module;
 
-import com.ignite.processor.config.AppConfig;
 import com.ignite.processor.config.ServicesConfig;
 import com.ignite.processor.grpc.GrpcServerControllerImpl;
 import com.ignite.processor.grpc.JobGrpcService;

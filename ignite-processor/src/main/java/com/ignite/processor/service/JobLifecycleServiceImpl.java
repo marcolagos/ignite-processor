@@ -5,11 +5,9 @@ import com.ignite.processor.interfaces.JobLifecycleService;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
-import java.util.logging.Logger;
 
 @Singleton
 public class JobLifecycleServiceImpl implements JobLifecycleService {
-    private static final Logger logger = Logger.getLogger(JobLifecycleServiceImpl.class.getName());
 
     @Inject
     public JobLifecycleServiceImpl() {}

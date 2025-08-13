@@ -10,7 +10,7 @@ import static com.ignite.processor.common.Constants.*;
 
 @Getter
 @Setter
-public class ParsersConfig {
+public class ParsersConfig implements BaseConfig {
 
     private Map<String, Boolean> parsers;
 
@@ -20,5 +20,14 @@ public class ParsersConfig {
 
     public boolean isParserEnabled(String parserClassName) {
         return parsers != null && parsers.getOrDefault(parserClassName.toLowerCase(), false);
+    }
+    
+    @Override
+    public void validateConfig() {
+        assert parsers != null : "Parsers configuration is required";
+        assert !parsers.isEmpty() : "At least one parser must be configured";
+        
+        boolean hasEnabledParser = parsers.values().stream().anyMatch(enabled -> enabled);
+        assert hasEnabledParser : "At least one parser must be enabled";
     }
 }

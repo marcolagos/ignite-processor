@@ -1,5 +1,6 @@
 package com.ignite.processor.service;
 
+import com.ignite.processor.IgniteLifecycleManager;
 import com.ignite.processor.common.Job;
 import com.ignite.processor.config.FallbackConfig;
 import com.ignite.processor.fallback.GrpcFallbackProxy;
@@ -23,17 +24,21 @@ public class JobProcessingServiceImpl implements JobProcessingService {
     private final FileParserService fileParserService;
     private final FallbackConfig fallbackConfig;
     private final Provider<GrpcFallbackProxy> grpcFallbackProxyProvider;
+    private final IgniteLifecycleManager lifecycleManager;
+    private boolean fallbackProxyInitialized = false;
 
     @Inject
     public JobProcessingServiceImpl(
             FileProvider fileProvider,
             FileParserService fileParserService,
             FallbackConfig fallbackConfig,
-            Provider<GrpcFallbackProxy> grpcFallbackProxyProvider) {
+            Provider<GrpcFallbackProxy> grpcFallbackProxyProvider,
+            IgniteLifecycleManager lifecycleManager) {
         this.fileProvider = fileProvider;
         this.fileParserService = fileParserService;
         this.fallbackConfig = fallbackConfig;
         this.grpcFallbackProxyProvider = grpcFallbackProxyProvider;
+        this.lifecycleManager = lifecycleManager;
     }
 
     @Override
@@ -51,6 +56,10 @@ public class JobProcessingServiceImpl implements JobProcessingService {
 
                 try {
                     GrpcFallbackProxy fallbackProxy = grpcFallbackProxyProvider.get();
+                    if (!fallbackProxyInitialized) {
+                        lifecycleManager.setGrpcFallbackProxy(fallbackProxy);
+                        fallbackProxyInitialized = true;
+                    }
                     String fallbackText = fallbackProxy.forward(job.getJobRequest());
                     job.setText(fallbackText);
                     logger.info("Fallback successful, new text length: {}", fallbackText.length());
