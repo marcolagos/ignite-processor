@@ -16,8 +16,8 @@
   "grpc": {
     "host": "localhost",
     "port": 9090,
-    "service": "com.company.fulcrum.proto.ignite.IgniteProcessor",
-    "method": "processJob",
+    "service": "com.company.fulcrum.proto.ocr.IgniteProcessor",
+    "method": "ProcessJob",
     "timeout_seconds": 30,
     "use_tls": false
   },

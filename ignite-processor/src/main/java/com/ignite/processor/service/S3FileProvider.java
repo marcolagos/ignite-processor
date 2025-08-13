@@ -4,6 +4,7 @@ import com.ignite.processor.common.Job;
 import com.ignite.processor.interfaces.FileProvider;
 import software.amazon.awssdk.core.ResponseInputStream;
 import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.S3Configuration;
 import software.amazon.awssdk.services.s3.model.GetObjectRequest;
 import software.amazon.awssdk.services.s3.model.GetObjectResponse;
 
@@ -20,7 +21,19 @@ public class S3FileProvider implements FileProvider {
 
     @Inject
     public S3FileProvider() {
-        this.s3Client = S3Client.create();
+        String forcePathStyle = System.getenv("AWS_S3_FORCE_PATH_STYLE");
+        if ("true".equalsIgnoreCase(forcePathStyle)) {
+            logger.info("Using path-style access for S3");
+            S3Configuration s3Config = S3Configuration.builder()
+                    .pathStyleAccessEnabled(true)
+                    .build();
+            
+            this.s3Client = S3Client.builder()
+                    .serviceConfiguration(s3Config)
+                    .build();
+        } else {
+            this.s3Client = S3Client.create();
+        }
     }
 
     @Override

@@ -1,0 +1,26 @@
+{
+  "timestamp": "20250813-000738",
+  "config_file": "/Users/marco-fulcrum/Fulcrum/fulcrum-parser/scripts/test_config.json",
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "total_duration": 0.8492629528045654
+  },
+  "results": [
+    {
+      "file_path": "data/pdf/civil-chris-mills.pdf",
+      "job_id": "",
+      "success": true,
+      "duration": 0.8492629528045654,
+      "s3_key": "test-uploads/20250813-000738-civil-chris-mills.pdf",
+      "response": {
+        "job_id": "test-1755061658-f718265c",
+        "success": true,
+        "text": " \nE. RESUMES OF KEY PERSONNEL PROPOSED FOR THIS CONTRACT \n(COMPLETE ONE SECTION E FOR EACH KEY PERSON.) \n12. NAME 13. ROLE IN THIS CONTRACT 14. YEARS EXPERIENCE \nChris Mills, PE Civil Engineer \na. TOTAL b. WITH CURRENT FIRM \n6 6 \n15. FIRM NAME AND LOCATION (City And State) \nMSMM Engineering, LLC \u2013 New Orleans, LA \n16. EDUCATION (Degree and Specialization) 17. CURRENT PROFESSIONAL REGISTRATION (State and Discipline) \nBS, Civil Engineering, Louisiana State University, \n2019 Professional Engineer, Civil (2023): LA (47987) \n18. OTHER PROFESSIONAL QUALIFICATIONS (Publications, Organizations, Training, Awards, Etc.) \nMr. Mills is a civil engineer with MSMM, where he excels in delivering a wide array of civil engineering design \nand construction administration services for public works projects. His expertise encompasses delivering plans \nand specs, organizing and leading pre-construction meetings, reviewing and approving contractor submittals, \ntracking and managing RFIs, and addressing technical issues such as rejections, change orders, and field \nchange reports. He diligently attends progress meetings, conducts site visits, reviews quantities, and approves \npay applications, ensuring the projects are on schedule and within budget.  \n19. RELEVANT PROJECTS \na. \n(1) TITLE AND LOCATION (City and State) (2) YEAR COMPLETED \nAscension Parish Environmental Infrastructure \nWastewater Treatment Plant Design,  \nAscension Parish, LA \nPROFESSIONAL SERVICES CONSTRUCTION (if applicable) \n2020 TBD \n(3) DESCRIPTION (Brief scope, size, cost, etc.) AND SPECIFIC ROLE    \u2612  Check if project performed with current firm \nScope: (Full Project Writeup is included in SF330, Section F, Project Number 10) As part of the New \nOrleans District Environmental Infrastructure Program, MSMM developed a design-bid-build package \n(plans and specs) for the creation of a 1.8 million gallon per day wastewater treatment plant. Services \nconsisted of civil/structural/mechanical/electrical engineering, cost estimating using MCACES, and a full \nUSACE review process. Mr. Mills was the civil engineer who was essential for the delivery of the \ndesign-bid-build package. He was a key member of a multi-disciplinary team that provided full plans and \nspecifications using CAD MicroStation and Specsintact, as well as a detailed MII cost estimate for USACE. \nCost: $21.5M (Est.) Fee: $398k Role: Civil Engineer \nb\n. \n(1) TITLE AND LOCATION (City and State) (2) YEAR COMPLETED \nWulfert Bayous Bird Nesting Habitat Restoration Design \nProject, Sanibel, Florida \nPROFESSIONAL SERVICES CONSTRUCTION (if applicable) \nONGOING TBD \n(3) DESCRIPTION (Brief scope, size, cost, etc.) AND SPECIFIC ROLE    \u2612  Check if project performed with current firm \nScope: The Wulfert Bayous Bird Nesting Habitat Restoration Design Project for the U.S. Fish and Wildlife \nService, which aims to restore and enhance 39 acres of wetland and estuary habitats adjacent to the J.N. \n\u201cDing\u201d Darling National Wildlife Refuge in Sanibel, Florida. The project involves restoring 23 acres of former \nestuarine swamp that were filled in the 1960s, enhancing 16 acres of existing mangrove wetlands, \ncontrolling invasive species, and creating wildlife features such as a mangrove bird nesting island, alligator \nbasking areas, and emergent marsh. The goal is to improve habitat for wading birds and other wildlife, \nensuring ecological connectivity and resilience in the region. Mr. Mills is the lead Civil Engineer for MSMM \non the project. \nCost: $6M (Est.) Fee: $1M Role: Civil Engineer \nc. \n(1) TITLE AND LOCATION (City and State) (2) YEAR COMPLETED \nEast Baton Rouge Parish Rehabilitation of Multiple \nSanitary Sewer Overflow (SSO) Pump Stations,  \nBaton Rouge, LA \nPROFESSIONAL SERVICES CONSTRUCTION (if applicable) \n2024 TBD \n(3) DESCRIPTION (Brief scope, size, cost, etc.) AND SPECIFIC ROLE    \u2612  Check if project performed with current firm \nScope: As part of the USACE New Orleans District Environmental Infrastructure Program, MSMM was \ntasked to upgrade multiple sewer pump stations. MSMM was responsible for site civil and structural \nengineering design to provide 100% bid-ready plans and specifications. Mr. Mills was the lead civil \nengineer on this project.  \nCost: TBD Fee: $433K Role: Civil Engineer \n \n \n  STANDARD FORM 330 (REV. 7/2021) PAGE \n \n \n",
+        "processing_time_seconds": 318
+      },
+      "error": null
+    }
+  ]
+}

@@ -51,7 +51,7 @@ class Logger:
     
     def __init__(self, verbose: bool = True, debug: bool = False):
         self.verbose = verbose
-        self.debug = debug
+        self.debug_enabled = debug
     
     def info(self, message: str):
         if self.verbose:
@@ -59,7 +59,7 @@ class Logger:
             print(f"{Colors.GREEN}[{timestamp}]{Colors.NC} {message}")
     
     def debug(self, message: str):
-        if self.debug:
+        if self.debug_enabled:
             timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
             print(f"{Colors.BLUE}[DEBUG {timestamp}]{Colors.NC} {message}")
     
@@ -578,7 +578,10 @@ def main():
         sys.exit(0 if all(r.success for r in results) else 1)
         
     except Exception as e:
+        import traceback
         print(f"{Colors.RED}[ERROR]{Colors.NC} {e}", file=sys.stderr)
+        if '--debug' in sys.argv:
+            traceback.print_exc()
         sys.exit(1)
 
 if __name__ == '__main__':
