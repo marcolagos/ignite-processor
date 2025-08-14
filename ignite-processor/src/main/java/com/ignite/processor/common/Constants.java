@@ -34,6 +34,6 @@ public final class Constants {
     public static final String TESSERACT_LANGUAGE = "eng";
     
     // Llama Parser Constants
-    public static final String LLAMA_PYTHON_SCRIPT = "scripts/llama_parser.py";
+    public static final String LLAMA_PYTHON_SCRIPT = "ignite-processor/src/main/java/com/ignite/processor/parser/helper/llama_parser.py";
     public static final int LLAMA_PROCESS_TIMEOUT_SECONDS = 300;
 }
