@@ -2,6 +2,7 @@ package com.ignite.processor.parser;
 
 import com.company.fulcrum.proto.common.FileType;
 import com.ignite.processor.interfaces.FileParser;
+import com.ignite.processor.parser.helper.ManualDocxTextExtractor;
 import org.apache.poi.poifs.filesystem.FileMagic;
 import org.apache.poi.hwpf.HWPFDocument;
 import org.apache.poi.hwpf.extractor.WordExtractor;
@@ -33,15 +34,13 @@ public class DocxFileParser implements FileParser {
         }
 
         try (ByteArrayInputStream inputStream = new ByteArrayInputStream(fileData)) {
-            // Use FileMagic to detect file type
             FileMagic fileMagic = FileMagic.valueOf(inputStream);
             logger.info("Detected file type: {}", fileMagic);
             
             if (fileMagic == FileMagic.OOXML) {
-                // Modern OOXML format
+                // Newer docx format
                 logger.info("Processing as OOXML file");
                 
-                // Try Apache POI first for standard DOCX files
                 try (ByteArrayInputStream docStream = new ByteArrayInputStream(fileData);
                      OPCPackage pkg = OPCPackage.open(docStream);
                      XWPFDocument doc = new XWPFDocument(pkg);
@@ -52,20 +51,20 @@ public class DocxFileParser implements FileParser {
                     return text;
                     
                 } catch (Exception e) {
-                    // POI failed - use lenient extractor
-                    logger.warn("POI failed to parse DOCX ({}), using lenient extractor", e.getMessage());
+                    // Manual docx extractor
+                    logger.warn("Failed to parse DOCX ({}), using manual extractor", e.getMessage());
                     
                     try {
-                        String text = LenientDocxTextExtractor.extractText(fileData);
-                        logger.info("Lenient extraction successful, extracted {} characters", text.length());
+                        String text = ManualDocxTextExtractor.extractText(fileData);
+                        logger.info("Manual extraction successful, extracted {} characters", text.length());
                         return text;
-                    } catch (Exception lenientError) {
-                        logger.error("Lenient extraction also failed: {}", lenientError.getMessage());
-                        throw new RuntimeException("Failed to extract text from DOCX file", lenientError);
+                    } catch (Exception manualError) {
+                        logger.error("Manual extraction also failed: {}", manualError.getMessage());
+                        throw new RuntimeException("Failed to extract text from DOCX file", manualError);
                     }
                 }
             } else if (fileMagic == FileMagic.OLE2) {
-                // Older DOC format
+                // Older doc format
                 logger.info("Processing as OLE2/DOC file");
                 try (HWPFDocument doc = new HWPFDocument(inputStream);
                      WordExtractor extractor = new WordExtractor(doc)) {

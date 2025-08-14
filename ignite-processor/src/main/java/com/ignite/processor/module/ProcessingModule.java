@@ -10,6 +10,7 @@ import com.ignite.processor.parser.DocxFileParser;
 import com.ignite.processor.parser.OcrFileParser;
 import com.ignite.processor.parser.PdfFileParser;
 import com.ignite.processor.parser.TxtFileParser;
+import com.ignite.processor.parser.LlamaFileParser;
 import com.ignite.processor.service.S3FileProvider;
 import com.ignite.processor.service.FileParserServiceImpl;
 import com.ignite.processor.service.JobProcessingServiceImpl;
@@ -53,6 +54,10 @@ public abstract class ProcessingModule {
     @Binds
     @Singleton
     abstract FileParser bindOcrParser(OcrFileParser impl);
+    
+    @Binds
+    @Singleton
+    abstract FileParser bindLlamaParser(LlamaFileParser impl);
 
     @Provides
     @Singleton
@@ -61,9 +66,10 @@ public abstract class ProcessingModule {
             PdfFileParser pdfFileParser,
             DocxFileParser docxFileParser,
             TxtFileParser txtFileParser,
-            OcrFileParser ocrFileParser
+            OcrFileParser ocrFileParser,
+            LlamaFileParser llamaFileParser
     ) {
-        return Stream.of(pdfFileParser, docxFileParser, txtFileParser, ocrFileParser)
+        return Stream.of(pdfFileParser, docxFileParser, txtFileParser, ocrFileParser, llamaFileParser)
                 .filter(parser -> parsersConfig.isParserEnabled(parser.getClass().getSimpleName()))
                 .collect(Collectors.toMap(
                         FileParser::getSupportedType,

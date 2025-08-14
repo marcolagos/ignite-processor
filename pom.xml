@@ -36,8 +36,11 @@
         <pdfbox.version>3.0.3</pdfbox.version>
         <tess4j.version>5.4.0</tess4j.version>
 
+        <!-- JSON processing -->
+        <jackson.version>2.19.2</jackson.version>
+
         <!-- Fulcrum Proto dependency placeholder -->
-        <fulcrum-proto.version>2.0.2</fulcrum-proto.version>
+        <fulcrum-proto.version>2.0.3</fulcrum-proto.version>
 
         <!-- Testing versions -->
         <assertj.version>3.26.3</assertj.version>
@@ -181,6 +184,12 @@
                 <groupId>com.google.protobuf</groupId>
                 <artifactId>protobuf-java</artifactId>
                 <version>${protobuf.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-databind</artifactId>
+                <version>${jackson.version}</version>
             </dependency>
 
             <!-- Document processing -->

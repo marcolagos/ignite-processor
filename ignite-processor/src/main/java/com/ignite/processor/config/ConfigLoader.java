@@ -75,6 +75,11 @@ public class ConfigLoader {
         
         try {
             config.validateConfig();
+
+            if (config.getFallback() != null && config.getFallback().isLocalEnabled()) {
+                String localFallbackParser = config.getFallback().getLocal().getParser();
+                assert config.getParsers().isParserEnabled(localFallbackParser) : "Local fallback parser must be enabled under parsers";
+            }
             logger.info("Configuration validation successful");
         } catch (AssertionError e) {
             logger.error("Configuration validation failed: {}", e.getMessage());

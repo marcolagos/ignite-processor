@@ -2,6 +2,7 @@ package com.ignite.processor.parser;
 
 import com.company.fulcrum.proto.common.FileType;
 import com.ignite.processor.interfaces.FileParser;
+import com.ignite.processor.common.Constants;
 import net.sourceforge.tess4j.ITesseract;
 import net.sourceforge.tess4j.Tesseract;
 import net.sourceforge.tess4j.TesseractException;
@@ -26,8 +27,8 @@ public class OcrFileParser implements FileParser {
     @Inject
     public OcrFileParser() {
         tesseract = new Tesseract();
-        tesseract.setDatapath("/usr/share/tessdata");
-        tesseract.setLanguage("eng");
+        tesseract.setDatapath(Constants.TESSERACT_DATA_PATH);
+        tesseract.setLanguage(Constants.TESSERACT_LANGUAGE);
     }
 
     @Override
@@ -52,6 +53,6 @@ public class OcrFileParser implements FileParser {
 
     @Override
     public FileType getSupportedType() {
-        return FileType.OCR;
+        return FileType.IMAGE;
     }
 }

@@ -24,8 +24,18 @@ services:
     job: true
 
 fallback:
-  enabled: false
-  client:
-    grpc:
-      timeoutSeconds: 30
-      shutdownGracePeriodSeconds: 5
+  minTextThreshold: 100
+  
+  local:
+    enabled: false
+    parser: llama
+  
+  remote:
+    enabled: false
+    builder: ocr
+    client:
+      grpc:
+        timeoutSeconds: 30
+        shutdownGracePeriodSeconds: 5
+      interceptors:
+        tracing: false

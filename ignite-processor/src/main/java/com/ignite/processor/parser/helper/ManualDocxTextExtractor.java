@@ -1,4 +1,4 @@
-package com.ignite.processor.parser;
+package com.ignite.processor.parser.helper;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -7,7 +7,7 @@ import java.util.zip.ZipInputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-public class LenientDocxTextExtractor {
+public class ManualDocxTextExtractor {
 
     /**
      * Extracts plain text from a DOCX file byte array, including main document,

@@ -39,8 +39,8 @@ public class GrpcFallbackProxy implements FallbackProxy {
         this.jobRequestBuilder = jobRequestBuilder;
         this.fallbackConfig = fallbackConfig;
         
-        if (!fallbackConfig.isEnabled()) {
-            logger.debug("Fallback is disabled, skipping gRPC channel initialization");
+        if (!fallbackConfig.isRemoteEnabled()) {
+            logger.debug("Remote fallback is disabled, skipping gRPC channel initialization");
             this.channel = null;
             this.blockingStub = null;
             return;
@@ -60,7 +60,7 @@ public class GrpcFallbackProxy implements FallbackProxy {
         
         IgniteProcessorGrpc.IgniteProcessorBlockingStub stub = IgniteProcessorGrpc
                 .newBlockingStub(channel)
-                .withDeadlineAfter(fallbackConfig.getClient().getGrpc().getTimeoutSeconds(), TimeUnit.SECONDS);
+                .withDeadlineAfter(fallbackConfig.getRemote().getClient().getGrpc().getTimeoutSeconds(), TimeUnit.SECONDS);
         
         for (ClientInterceptor interceptor : clientInterceptors) {
             stub = stub.withInterceptors(interceptor);
@@ -89,9 +89,10 @@ public class GrpcFallbackProxy implements FallbackProxy {
     @Override
     public void shutdown() {
         try {
-            int gracePeriod = fallbackConfig.getClient() != null && 
-                             fallbackConfig.getClient().getGrpc() != null ? 
-                             fallbackConfig.getClient().getGrpc().getShutdownGracePeriodSeconds() : 5;
+            int gracePeriod = fallbackConfig.getRemote() != null && 
+                             fallbackConfig.getRemote().getClient() != null &&
+                             fallbackConfig.getRemote().getClient().getGrpc() != null ? 
+                             fallbackConfig.getRemote().getClient().getGrpc().getShutdownGracePeriodSeconds() : 5;
             
             logger.info("Shutting down gRPC fallback channel with {} second grace period", gracePeriod);
             channel.shutdown().awaitTermination(gracePeriod, TimeUnit.SECONDS);

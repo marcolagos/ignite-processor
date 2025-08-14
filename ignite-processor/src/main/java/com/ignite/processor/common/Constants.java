@@ -29,4 +29,13 @@ public final class Constants {
     public static final double DOCX_MULTIPLIER = 5.0;
     public static final double TXT_MULTIPLIER = 1.5;
     public static final double DEFAULT_MULTIPLIER = 2.0;
+    
+    // OCR Parser Constants
+    public static final String TESSERACT_DATA_PATH = "/usr/share/tessdata";
+    public static final String TESSERACT_LANGUAGE = "eng";
+    
+    // Llama Parser Constants
+    public static final String LLAMA_TEMP_DIR_ENV = "LLAMA_TEMP_DIR";
+    public static final String LLAMA_PYTHON_SCRIPT = "scripts/llama_parser.py";
+    public static final int LLAMA_PROCESS_TIMEOUT_SECONDS = 300;
 }

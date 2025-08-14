@@ -20,19 +20,27 @@ parsers:
     docx: true
     pdf: true
     txt: true
-    ocr: false
+    pptx: true
+    xlsx: true
+    llama: true
 
 services:
   services:
     job: true
 
 fallback:
-  enabled: true
   minTextThreshold: 100
-  builder: ocr
-  client:
-    grpc:
-      timeoutSeconds: 30
-      shutdownGracePeriodSeconds: 30
-    interceptors:
-      tracing: true
+  
+  local:
+    enabled: true
+    parser: llama
+  
+  remote:
+    enabled: true
+    builder: ocr
+    client:
+      grpc:
+        timeoutSeconds: 30
+        shutdownGracePeriodSeconds: 30
+      interceptors:
+        tracing: true

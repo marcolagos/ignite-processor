@@ -65,7 +65,9 @@ public class InterceptorModule {
     @Provides
     @Singleton
     static List<ClientInterceptor> provideClientInterceptors(FallbackConfig fallbackConfig, TracingClientInterceptor tracingClientInterceptor) {
-        if (!fallbackConfig.isEnabled() || fallbackConfig.getClient() == null) {
+        if (!fallbackConfig.isRemoteEnabled() || 
+            fallbackConfig.getRemote() == null || 
+            fallbackConfig.getRemote().getClient() == null) {
             return List.of();
         }
         

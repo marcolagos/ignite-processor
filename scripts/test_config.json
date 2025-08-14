@@ -54,13 +54,6 @@
       "enabled": false
     },
     {
-      "name": "PowerPoint Test",
-      "patterns": [
-        "data/pptx/*.pptx"
-      ],
-      "enabled": false
-    },
-    {
       "name": "All Documents",
       "patterns": [
         "data/**/*.pdf",
