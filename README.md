@@ -30,28 +30,6 @@ mvn clean package -DskipTests && docker-compose down && docker-compose build && 
 ```
 
 3. Test the service by editing `test_config.json` and running `test_ignite.py`
-
-### Useful commands
-
-```bash
-# List gRPC services 
-grpcurl -plaintext localhost:9090 list
-
-# Check what's using the port
-lsof -i :9090
-lsof -i :4566
-
-# Kill the processes if needed
-kill -9 <PID>
-
-# Docker(compose)
-docker-compose up -d
-docker ps
-docker-compose logs localstack
-docker-compose logs -f fulcrum-parser
-docker-compose restart localstack
-docker-compose down
-
-# AWS CLI
-aws --endpoint-url=http://localhost:4566 s3 ls
+```
+python3 scripts/test_ignite.py
 ```

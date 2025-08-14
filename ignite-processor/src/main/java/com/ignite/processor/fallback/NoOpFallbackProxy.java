@@ -20,8 +20,14 @@ public class NoOpFallbackProxy implements RemoteFallbackProxy, LocalFallbackProx
     }
     
     @Override
+    public String forward(JobRequest originalRequest, byte[] fileData) {
+        logger.debug("NoOp local fallback - returning empty text for job {}", originalRequest.getJobId());
+        return "";
+    }
+    
+    @Override
     public String forward(JobRequest originalRequest) {
-        logger.debug("NoOp fallback proxy - returning empty text for job {}", originalRequest.getJobId());
+        logger.debug("NoOp remote fallback - returning empty text for job {}", originalRequest.getJobId());
         return "";
     }
     

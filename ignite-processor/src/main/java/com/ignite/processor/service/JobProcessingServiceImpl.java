@@ -42,58 +42,60 @@ public class JobProcessingServiceImpl implements JobProcessingService {
     @Override
     public void processJob(Job job) throws InterruptedException {
         job.startTimer();
-        byte[] fileData = fileProvider.download(job);
 
-        try {
-            String extractedText = fileParserService.parseFile(job.getJobRequest().getFileType(), fileData).join();
-            job.setText(extractedText);
+        {
+            byte[] fileData = fileProvider.download(job);
 
-            if (shouldUseFallback(job)) {
-                logger.info("Text extraction below threshold ({} chars < {}), trying fallbacks",
-                        job.getText().length(), fallbackConfig.getMinTextThreshold());
+            try {
+                String extractedText = fileParserService
+                        .parseFile(job.getJobRequest().getFileType(), fileData)
+                        .join();
+                job.setText(extractedText);
 
-                if (fallbackConfig.isLocalEnabled()) {
-                    try {
-                        logger.debug("Attempting local fallback for job {}", job.getJobRequest().getJobId());
-                        String localText = localFallbackProxy.forward(job.getJobRequest());
-                        if (!localText.isEmpty() && localText.length() > job.getText().length()) {
-                            job.setText(localText);
-                            logger.info("Local fallback successful, new text length: {}", localText.length());
-                            
-                            if (!shouldUseFallback(job)) {
-                                return;
+                if (shouldUseFallback(job)) {
+                    logger.info("Text extraction below threshold ({} chars < {}), trying fallbacks",
+                            job.getText().length(), fallbackConfig.getMinTextThreshold());
+
+                    if (fallbackConfig.isLocalEnabled()) {
+                        try {
+                            logger.debug("Attempting local fallback for job {}", job.getJobRequest().getJobId());
+                            String localText = localFallbackProxy.forward(job.getJobRequest(), fileData);
+                            if (!localText.isEmpty() && localText.length() > job.getText().length()) {
+                                job.setText(localText);
+                                logger.info("Local fallback successful, new text length: {}", localText.length());
+                            } else {
+                                logger.debug("Local fallback returned insufficient text");
                             }
-                        } else {
-                            logger.debug("Local fallback returned insufficient text");
+                        } catch (Exception e) {
+                            logger.error("Local fallback failed for job {}", job.getJobRequest().getJobId(), e);
                         }
-                    } catch (Exception e) {
-                        logger.error("Local fallback failed for job {}", job.getJobRequest().getJobId(), e);
                     }
                 }
-                
-                if (shouldUseFallback(job) && fallbackConfig.isRemoteEnabled()) {
-                    try {
-                        logger.debug("Attempting remote fallback for job {}", job.getJobRequest().getJobId());
-                        String remoteText = remoteFallbackProxy.forward(job.getJobRequest());
-                        if (!remoteText.isEmpty() && remoteText.length() > job.getText().length()) {
-                            job.setText(remoteText);
-                            logger.info("Remote fallback successful, new text length: {}", remoteText.length());
-                        } else {
-                            logger.debug("Remote fallback returned insufficient text");
-                        }
-                    } catch (Exception e) {
-                        logger.error("Remote fallback failed for job {}, keeping best available text", 
-                                    job.getJobRequest().getJobId(), e);
-                    }
-                }
+            } catch (CompletionException e) {
+                job.setJobStatus(false);
+                throw new RuntimeException("Parsing failed", e.getCause());
+            } finally {
+                fileData = null; // helps GC
             }
-
-        } catch (CompletionException e) {
-            job.setJobStatus(false);
-            throw new RuntimeException("Parsing failed", e.getCause());
-        } finally {
-            job.stopTimer();
         }
+
+        if (shouldUseFallback(job) && fallbackConfig.isRemoteEnabled()) {
+            try {
+                logger.debug("Attempting remote fallback for job {}", job.getJobRequest().getJobId());
+                String remoteText = remoteFallbackProxy.forward(job.getJobRequest());
+                if (!remoteText.isEmpty() && remoteText.length() > job.getText().length()) {
+                    job.setText(remoteText);
+                    logger.info("Remote fallback successful, new text length: {}", remoteText.length());
+                } else {
+                    logger.debug("Remote fallback returned insufficient text");
+                }
+            } catch (Exception e) {
+                logger.error("Remote fallback failed for job {}, keeping best available text",
+                        job.getJobRequest().getJobId(), e);
+            }
+        }
+
+        job.stopTimer();
     }
 
     private boolean shouldUseFallback(Job job) {

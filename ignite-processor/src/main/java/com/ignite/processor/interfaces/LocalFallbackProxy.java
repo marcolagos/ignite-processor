@@ -1,4 +1,8 @@
 package com.ignite.processor.interfaces;
 
-public interface LocalFallbackProxy extends FallbackProxy {
+import com.company.fulcrum.proto.common.JobRequest;
+
+public interface LocalFallbackProxy {
+    String forward(JobRequest originalRequest, byte[] fileData);
+    void shutdown();
 }

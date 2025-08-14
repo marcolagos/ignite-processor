@@ -88,10 +88,10 @@ public class FallbackModule {
             NoOpFallbackProxy noOpFallbackProxy
     ) {
         if (fallbackConfig.isLocalEnabled() && localFallbackProxyImpl != null) {
-            logger.info("Using LocalFallbackProxyImpl for FallbackProxy interface");
+            logger.info("Using LocalFallbackProxyImpl for LocalFallbackProxy interface");
             return localFallbackProxyImpl;
         } else {
-            logger.info("No fallback enabled, using NoOpFallbackProxy");
+            logger.info("No local fallback enabled, using NoOpFallbackProxy");
             return noOpFallbackProxy;
         }
     }
@@ -104,10 +104,10 @@ public class FallbackModule {
             NoOpFallbackProxy noOpFallbackProxy
     ) {
         if (fallbackConfig.isRemoteEnabled() && remoteFallbackProxyImpl != null) {
-            logger.info("Using RemoteFallbackProxyImpl for FallbackProxy interface");
+            logger.info("Using RemoteFallbackProxyImpl for RemoteFallbackProxy interface");
             return remoteFallbackProxyImpl;
         } else {
-            logger.info("No fallback enabled, using NoOpFallbackProxy");
+            logger.info("No remote fallback enabled, using NoOpFallbackProxy");
             return noOpFallbackProxy;
         }
     }
