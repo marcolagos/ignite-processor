@@ -21,11 +21,14 @@ The OCR mode is enabled by setting the environment variable `OCR_MODE=true`
   </servers>
 </settings>
 ```
-2. Run `./scripts/start-ignite.sh` and resolve any missing prerequisites to run locally. Or run locally:
+2. Run `./scripts/start-ignite.sh` and resolve any missing prerequisites to run locally:
 ```bash
+# Option 1: Run directly on your machine
 mvn clean package
 java -jar ./ignite-processor/target/ignite-processor-1.0.0-SNAPSHOT.jar
-# OR
+# Option 2: Run via docker
+./scripts/start-ignite.sh
+# or
 mvn clean package -DskipTests && docker-compose down && docker-compose build && docker-compose up -d
 ```
 
