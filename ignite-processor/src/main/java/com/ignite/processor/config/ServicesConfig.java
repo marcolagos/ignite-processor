@@ -5,8 +5,8 @@ import lombok.Setter;
 
 import java.util.Map;
 
+import com.ignite.processor.common.Constants;
 import static com.ignite.processor.common.ConfigUtils.transformKeys;
-import static com.ignite.processor.common.Constants.*;
 
 @Getter
 @Setter
@@ -15,7 +15,7 @@ public class ServicesConfig implements BaseConfig {
     private Map<String, Boolean> services;
 
     public void normalizeKeys() {
-        services = transformKeys(services, SERVICE_SUFFIX);
+        services = transformKeys(services, Constants.SERVICE_SUFFIX);
     }
 
     public boolean isServiceEnabled(String serviceClassName) {

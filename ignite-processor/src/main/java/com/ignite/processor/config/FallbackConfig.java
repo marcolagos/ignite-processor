@@ -4,10 +4,8 @@ import lombok.Getter;
 import lombok.Setter;
 import java.util.Map;
 
+import com.ignite.processor.common.Constants;
 import static com.ignite.processor.common.ConfigUtils.transformKeys;
-import static com.ignite.processor.common.Constants.CLIENT_INTERCEPTOR_SUFFIX;
-import static com.ignite.processor.common.Constants.REQUEST_BUILDER_SUFFIX;
-import static com.ignite.processor.common.Constants.PARSER_SUFFIX;
 
 @Getter
 @Setter
@@ -25,7 +23,7 @@ public class FallbackConfig implements BaseConfig {
         
         public void normalizeKeys() {
             if (parser != null) {
-                parser = (parser + PARSER_SUFFIX).toLowerCase();
+                parser = (parser + Constants.PARSER_SUFFIX).toLowerCase();
             }
         }
         
@@ -57,7 +55,7 @@ public class FallbackConfig implements BaseConfig {
             }
 
             public void normalizeKeys() {
-                interceptors = transformKeys(interceptors, CLIENT_INTERCEPTOR_SUFFIX);
+                interceptors = transformKeys(interceptors, Constants.CLIENT_INTERCEPTOR_SUFFIX);
             }
 
             public boolean isInterceptorEnabled(String interceptorClassName) {
@@ -71,7 +69,7 @@ public class FallbackConfig implements BaseConfig {
                 client.normalizeKeys();
             }
             if (builder != null) {
-                builder = (builder + REQUEST_BUILDER_SUFFIX).toLowerCase();
+                builder = (builder + Constants.REQUEST_BUILDER_SUFFIX).toLowerCase();
             }
         }
         

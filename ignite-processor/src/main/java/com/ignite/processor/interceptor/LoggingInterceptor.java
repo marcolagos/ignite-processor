@@ -9,7 +9,7 @@ import org.slf4j.MDC;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import static com.ignite.processor.common.Constants.*;
+import com.ignite.processor.common.Constants;
 
 @Singleton
 public class LoggingInterceptor implements ServerInterceptor {
@@ -28,10 +28,10 @@ public class LoggingInterceptor implements ServerInterceptor {
 
         final long startTime = System.nanoTime();
 
-        String traceId = MDC.get(MDC_TRACE_ID);
-        String spanId = MDC.get(MDC_SPAN_ID);
-        String serviceName = MDC.get(MDC_SERVICE);
-        String methodName = MDC.get(MDC_METHOD);
+        String traceId = MDC.get(Constants.MDC_TRACE_ID);
+        String spanId = MDC.get(Constants.MDC_SPAN_ID);
+        String serviceName = MDC.get(Constants.MDC_SERVICE);
+        String methodName = MDC.get(Constants.MDC_METHOD);
 
         if (log.isInfoEnabled()) {
             log.info("gRPC request started: service={}, method={}, trace_id={}, span_id={}, headers={}",

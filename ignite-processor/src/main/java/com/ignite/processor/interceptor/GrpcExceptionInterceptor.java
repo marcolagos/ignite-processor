@@ -18,7 +18,7 @@ import javax.inject.Singleton;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.TimeoutException;
 
-import static com.ignite.processor.common.Constants.*;
+import com.ignite.processor.common.Constants;
 
 // TODO: cleanup exception handling and logs, balance GrpcExceptionInterceptor and LoggingInterceptor + application logs
 @Singleton
@@ -49,7 +49,7 @@ public class GrpcExceptionInterceptor implements ServerInterceptor {
     }
 
     private <ReqT, RespT> void handleException(Throwable throwable, ServerCall<ReqT, RespT> call) {
-        String traceId = MDC.get(MDC_TRACE_ID);
+        String traceId = MDC.get(Constants.MDC_TRACE_ID);
 
         Status status = switch (throwable) {
             case StatusException e -> e.getStatus();
@@ -73,7 +73,7 @@ public class GrpcExceptionInterceptor implements ServerInterceptor {
         try {
             Metadata trailers = new Metadata();
             if (traceId != null) {
-                trailers.put(GRPC_TRACE_ID_KEY, traceId);
+                trailers.put(Constants.GRPC_TRACE_ID_KEY, traceId);
             }
             call.close(status, trailers);
         } catch (Exception e) {

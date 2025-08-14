@@ -5,8 +5,8 @@ import lombok.Setter;
 
 import java.util.Map;
 
+import com.ignite.processor.common.Constants;
 import static com.ignite.processor.common.ConfigUtils.transformKeys;
-import static com.ignite.processor.common.Constants.SERVER_INTERCEPTOR_SUFFIX;
 
 @Getter
 @Setter
@@ -27,7 +27,7 @@ public class ServerConfig implements BaseConfig {
     }
     
     public void normalizeKeys() {
-        interceptors = transformKeys(interceptors, SERVER_INTERCEPTOR_SUFFIX);
+        interceptors = transformKeys(interceptors, Constants.SERVER_INTERCEPTOR_SUFFIX);
     }
     
     public boolean isInterceptorEnabled(String interceptorClassName) {

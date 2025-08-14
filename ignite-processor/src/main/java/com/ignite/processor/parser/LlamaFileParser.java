@@ -25,10 +25,10 @@ public class LlamaFileParser implements FileParser {
 
     @Inject
     public LlamaFileParser() {
-        String tempDir = System.getenv(Constants.LLAMA_TEMP_DIR_ENV);
+        String tempDir = System.getenv("LLAMA_TEMP_DIR");
         if (tempDir == null || tempDir.isEmpty()) {
             throw new IllegalStateException(
-                "Environment variable " + Constants.LLAMA_TEMP_DIR_ENV + " must be set for LlamaFileParser"
+                "Environment variable LLAMA_TEMP_DIR must be set for LlamaFileParser"
             );
         }
         

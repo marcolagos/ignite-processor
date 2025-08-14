@@ -17,7 +17,6 @@ public final class Constants {
     public static final String MDC_SPAN_ID = "spanId";
     public static final String MDC_METHOD = "grpcMethod";
     public static final String MDC_SERVICE = "grpcService";
-    public static final String MDC_REQUEST_DURATION = "requestDuration";
 
     public static final String PARSER_SUFFIX = "FileParser";
     public static final String SERVICE_SUFFIX = "GrpcService";
@@ -35,7 +34,6 @@ public final class Constants {
     public static final String TESSERACT_LANGUAGE = "eng";
     
     // Llama Parser Constants
-    public static final String LLAMA_TEMP_DIR_ENV = "LLAMA_TEMP_DIR";
     public static final String LLAMA_PYTHON_SCRIPT = "scripts/llama_parser.py";
     public static final int LLAMA_PROCESS_TIMEOUT_SECONDS = 300;
 }

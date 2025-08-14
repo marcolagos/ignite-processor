@@ -6,7 +6,7 @@ import org.slf4j.MDC;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import static com.ignite.processor.common.Constants.*;
+import com.ignite.processor.common.Constants;
 
 @Singleton
 public class TracingClientInterceptor implements ClientInterceptor {
@@ -26,8 +26,8 @@ public class TracingClientInterceptor implements ClientInterceptor {
 
             @Override
             public void start(Listener<RespT> responseListener, Metadata headers) {
-                String traceId = MDC.get(MDC_TRACE_ID);
-                if (traceId != null) headers.put(GRPC_TRACE_ID_KEY, traceId);
+                String traceId = MDC.get(Constants.MDC_TRACE_ID);
+                if (traceId != null) headers.put(Constants.GRPC_TRACE_ID_KEY, traceId);
                 super.start(responseListener, headers);
             }
         };

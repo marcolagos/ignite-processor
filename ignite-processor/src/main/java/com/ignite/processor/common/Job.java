@@ -4,7 +4,7 @@ import com.company.fulcrum.proto.common.JobRequest;
 import lombok.Getter;
 import lombok.Setter;
 
-import static com.ignite.processor.common.Constants.*;
+import com.ignite.processor.common.Constants;
 
 public class Job {
 
@@ -33,10 +33,10 @@ public class Job {
     private void computeEstimatedMemoryUsage() {
         long fileSize = this.jobRequest.getFileSizeBytes();
         double multiplier = switch (this.jobRequest.getFileType()) {
-            case PDF -> PDF_MULTIPLIER;
-            case DOCX -> DOCX_MULTIPLIER;
-            case TXT -> TXT_MULTIPLIER;
-            default -> DEFAULT_MULTIPLIER;
+            case PDF -> Constants.PDF_MULTIPLIER;
+            case DOCX -> Constants.DOCX_MULTIPLIER;
+            case TXT -> Constants.TXT_MULTIPLIER;
+            default -> Constants.DEFAULT_MULTIPLIER;
         };
         this.estimatedMemoryUsage = (long) (fileSize * multiplier);
     }

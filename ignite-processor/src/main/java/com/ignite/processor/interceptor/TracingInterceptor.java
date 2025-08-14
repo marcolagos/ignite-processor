@@ -7,7 +7,7 @@ import org.slf4j.MDC;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import static com.ignite.processor.common.Constants.*;
+import com.ignite.processor.common.Constants;
 import static com.ignite.processor.interceptor.helper.InterceptorUtils.*;
 
 @Singleton
@@ -38,15 +38,15 @@ public class TracingInterceptor implements ServerInterceptor {
         ServerCall<ReqT, RespT> tracedCall = new ForwardingServerCall.SimpleForwardingServerCall<>(call) {
             @Override
             public void sendHeaders(Metadata responseHeaders) {
-                responseHeaders.put(GRPC_TRACE_ID_KEY, traceId);
-                responseHeaders.put(GRPC_SPAN_ID_KEY, spanId);
+                responseHeaders.put(Constants.GRPC_TRACE_ID_KEY, traceId);
+                responseHeaders.put(Constants.GRPC_SPAN_ID_KEY, spanId);
                 super.sendHeaders(responseHeaders);
             }
 
             @Override
             public void close(Status status, Metadata trailers) {
-                trailers.put(GRPC_TRACE_ID_KEY, traceId);
-                trailers.put(GRPC_SPAN_ID_KEY, spanId);
+                trailers.put(Constants.GRPC_TRACE_ID_KEY, traceId);
+                trailers.put(Constants.GRPC_SPAN_ID_KEY, spanId);
                 super.close(status, trailers);
             }
         };

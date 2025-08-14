@@ -5,7 +5,7 @@ import io.grpc.MethodDescriptor;
 
 import java.util.UUID;
 
-import static com.ignite.processor.common.Constants.GRPC_TRACE_ID_KEY;
+import com.ignite.processor.common.Constants;
 
 public final class InterceptorUtils {
     
@@ -13,7 +13,7 @@ public final class InterceptorUtils {
     }
 
     public static String getOrGenerateTraceId(Metadata headers) {
-        String traceId = headers.get(GRPC_TRACE_ID_KEY);
+        String traceId = headers.get(Constants.GRPC_TRACE_ID_KEY);
         if (traceId == null || traceId.isBlank()) {
             traceId = generateTraceId();
         }

@@ -5,8 +5,8 @@ import lombok.Setter;
 
 import java.util.Map;
 
+import com.ignite.processor.common.Constants;
 import static com.ignite.processor.common.ConfigUtils.transformKeys;
-import static com.ignite.processor.common.Constants.*;
 
 @Getter
 @Setter
@@ -15,7 +15,7 @@ public class ParsersConfig implements BaseConfig {
     private Map<String, Boolean> parsers;
 
     public void normalizeKeys() {
-        parsers = transformKeys(parsers, PARSER_SUFFIX);
+        parsers = transformKeys(parsers, Constants.PARSER_SUFFIX);
     }
 
     public boolean isParserEnabled(String parserClassName) {

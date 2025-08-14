@@ -2,7 +2,7 @@ package com.ignite.processor.interceptor.helper;
 
 import org.slf4j.MDC;
 
-import static com.ignite.processor.common.Constants.*;
+import com.ignite.processor.common.Constants;
 
 public class TraceContext {
     private final String traceId;
@@ -18,9 +18,9 @@ public class TraceContext {
     }
 
     public void applyToMdc() {
-        MDC.put(MDC_TRACE_ID, traceId);
-        MDC.put(MDC_SPAN_ID, spanId);
-        MDC.put(MDC_SERVICE, service);
-        MDC.put(MDC_METHOD, method);
+        MDC.put(Constants.MDC_TRACE_ID, traceId);
+        MDC.put(Constants.MDC_SPAN_ID, spanId);
+        MDC.put(Constants.MDC_SERVICE, service);
+        MDC.put(Constants.MDC_METHOD, method);
     }
 }
