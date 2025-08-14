@@ -40,7 +40,7 @@
         <jackson.version>2.19.2</jackson.version>
 
         <!-- Fulcrum Proto dependency placeholder -->
-        <fulcrum-proto.version>2.0.3</fulcrum-proto.version>
+        <fulcrum-proto.version>2.0.4</fulcrum-proto.version>
 
         <!-- Testing versions -->
         <assertj.version>3.26.3</assertj.version>

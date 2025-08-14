@@ -1,4 +1,4 @@
-package com.ignite.processor.fallback;
+package com.ignite.processor.interfaces;
 
 import com.company.fulcrum.proto.common.JobRequest;
 

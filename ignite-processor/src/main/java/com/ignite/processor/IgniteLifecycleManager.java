@@ -1,7 +1,7 @@
 package com.ignite.processor;
 
 import com.ignite.processor.common.ShutdownGracePeriodProvider;
-import com.ignite.processor.fallback.FallbackProxy;
+import com.ignite.processor.interfaces.RemoteFallbackProxy;
 import com.ignite.processor.interfaces.GrpcServerController;
 import com.ignite.processor.interfaces.JobOrchestrationService;
 import com.ignite.processor.qualifier.CpuExecutor;
@@ -24,7 +24,7 @@ public class IgniteLifecycleManager {
     private final ExecutorService ioExecutor;
     private final ExecutorService cpuExecutor;
     private final int shutdownGracePeriod;
-    private final FallbackProxy fallbackProxy;
+    private final RemoteFallbackProxy fallbackProxy;
 
     @Inject
     public IgniteLifecycleManager(
@@ -33,7 +33,7 @@ public class IgniteLifecycleManager {
             @IoExecutor ExecutorService ioExecutor,
             @CpuExecutor ExecutorService cpuExecutor,
             ShutdownGracePeriodProvider shutdownTimeoutProvider,
-            FallbackProxy fallbackProxy
+            RemoteFallbackProxy fallbackProxy
             ) {
         this.jobOrchestrationService = jobOrchestrationService;
         this.grpcServerController = grpcServerController;

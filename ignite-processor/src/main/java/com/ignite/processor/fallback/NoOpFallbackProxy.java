@@ -1,6 +1,8 @@
 package com.ignite.processor.fallback;
 
 import com.company.fulcrum.proto.common.JobRequest;
+import com.ignite.processor.interfaces.LocalFallbackProxy;
+import com.ignite.processor.interfaces.RemoteFallbackProxy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -8,7 +10,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 @Singleton
-public class NoOpFallbackProxy implements FallbackProxy {
+public class NoOpFallbackProxy implements RemoteFallbackProxy, LocalFallbackProxy {
     
     private static final Logger logger = LoggerFactory.getLogger(NoOpFallbackProxy.class);
     

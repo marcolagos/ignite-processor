@@ -1,4 +1,4 @@
-package com.ignite.processor.config;
+package com.ignite.processor.interfaces;
 
 public interface BaseConfig {
     void validateConfig();

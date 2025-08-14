@@ -2,13 +2,11 @@ package com.ignite.processor.module;
 
 import com.ignite.processor.config.FallbackConfig;
 import com.ignite.processor.config.ParsersConfig;
-import com.ignite.processor.fallback.FallbackProxy;
-import com.ignite.processor.fallback.GrpcFallbackProxy;
-import com.ignite.processor.fallback.LocalFallbackProxy;
-import com.ignite.processor.fallback.NoOpFallbackProxy;
-import com.ignite.processor.fallback.OcrJobRequestBuilder;
+import com.ignite.processor.fallback.*;
 import com.ignite.processor.interfaces.FileParser;
-import com.ignite.processor.parser.LlamaFileParser;
+import com.ignite.processor.interfaces.LocalFallbackProxy;
+import com.ignite.processor.interfaces.RemoteFallbackProxy;
+import com.ignite.processor.parser.*;
 import dagger.Module;
 import dagger.Provides;
 import org.slf4j.Logger;
@@ -19,6 +17,7 @@ import javax.inject.Named;
 import javax.inject.Singleton;
 import java.util.Map;
 import java.util.HashMap;
+import java.util.stream.Stream;
 
 @SuppressWarnings("unused")
 @Module
@@ -28,9 +27,9 @@ public class FallbackModule {
     
     @Provides
     @Singleton
-    static Map<String, GrpcFallbackProxy.JobRequestBuilder> provideJobRequestBuilders(
+    static Map<String, RemoteFallbackProxyImpl.JobRequestBuilder> provideJobRequestBuilders(
             OcrJobRequestBuilder ocrJobRequestBuilder) {
-        Map<String, GrpcFallbackProxy.JobRequestBuilder> builders = new HashMap<>();
+        Map<String, RemoteFallbackProxyImpl.JobRequestBuilder> builders = new HashMap<>();
         builders.put(ocrJobRequestBuilder.getClass().getSimpleName().toLowerCase(), ocrJobRequestBuilder);
         return builders;
     }
@@ -38,25 +37,17 @@ public class FallbackModule {
     @Provides
     @Singleton
     @Nullable
-    static GrpcFallbackProxy.JobRequestBuilder provideJobRequestBuilder(
+    static RemoteFallbackProxyImpl.JobRequestBuilder provideJobRequestBuilder(
             FallbackConfig fallbackConfig,
-            Map<String, GrpcFallbackProxy.JobRequestBuilder> builders) {
+            Map<String, RemoteFallbackProxyImpl.JobRequestBuilder> builders) {
 
         if (!fallbackConfig.isRemoteEnabled()) {
             logger.debug("Remote fallback is disabled, returning null JobRequestBuilder");
             return null;
         }
         
-        // Get builder from remote config
-        String builderName = fallbackConfig.getRemote() != null ? 
-                            fallbackConfig.getRemote().getBuilder() : null;
-        
-        if (builderName == null) {
-            logger.error("Remote fallback is enabled but no builder specified");
-            throw new IllegalStateException("Remote fallback builder not configured");
-        }
-        
-        GrpcFallbackProxy.JobRequestBuilder builder = builders.get(builderName);
+        String builderName = fallbackConfig.getRemote() != null ? fallbackConfig.getRemote().getBuilder() : null;
+        RemoteFallbackProxyImpl.JobRequestBuilder builder = builders.get(builderName);
         
         if (builder == null) {
             logger.error("Request builder '{}' not found, available builders: {}",
@@ -66,72 +57,55 @@ public class FallbackModule {
         logger.info("gRPC client using request builder: {}", builder.getClass().getSimpleName());
         return builder;
     }
-    
+
     @Provides
     @Singleton
-    @Named("llama")
-    @Nullable
-    static FileParser provideLlamaParser(
+    @Named("fallback")
+    static FileParser provideLocalFallbackParser(
             ParsersConfig parsersConfig,
-            LlamaFileParser llamaFileParser) {
-        
-        if (parsersConfig.isParserEnabled("LlamaFileParser")) {
-            logger.info("Llama parser is enabled");
-            return llamaFileParser;
-        } else {
-            logger.debug("Llama parser is disabled");
-            return null;
+            FallbackConfig fallbackConfig,
+            OcrFileParser ocrFileParser,
+            LlamaFileParser llamaFileParser,
+            NoOpFileParser noOpFileParser
+    ) {
+        if (!fallbackConfig.isLocalEnabled()) {
+            return noOpFileParser;
         }
+
+        return Stream.of(ocrFileParser, llamaFileParser)
+                .filter(parser -> parsersConfig.isParserEnabled(parser.getClass().getSimpleName()))
+                .filter(parser -> parser.getClass().getSimpleName()
+                        .equals(fallbackConfig.getLocal().getParser()))
+                .findFirst()
+                .orElse(noOpFileParser);
     }
-    
+
     @Provides
     @Singleton
-    @Nullable
     static LocalFallbackProxy provideLocalFallbackProxy(
             FallbackConfig fallbackConfig,
-            LocalFallbackProxy localFallbackProxy) {
-        
-        if (fallbackConfig.isLocalEnabled()) {
-            logger.info("Local fallback is enabled, providing LocalFallbackProxy");
-            return localFallbackProxy;
+            LocalFallbackProxyImpl localFallbackProxyImpl,
+            NoOpFallbackProxy noOpFallbackProxy
+    ) {
+        if (fallbackConfig.isLocalEnabled() && localFallbackProxyImpl != null) {
+            logger.info("Using LocalFallbackProxyImpl for FallbackProxy interface");
+            return localFallbackProxyImpl;
         } else {
-            logger.debug("Local fallback is disabled, returning null");
-            return null;
+            logger.info("No fallback enabled, using NoOpFallbackProxy");
+            return noOpFallbackProxy;
         }
     }
     
     @Provides
     @Singleton
-    @Nullable
-    static GrpcFallbackProxy provideGrpcFallbackProxy(
+    static RemoteFallbackProxy provideRemoteFallbackProxy(
             FallbackConfig fallbackConfig,
-            GrpcFallbackProxy grpcFallbackProxy) {
-        
-        if (fallbackConfig.isRemoteEnabled()) {
-            logger.info("Remote fallback is enabled, providing GrpcFallbackProxy");
-            return grpcFallbackProxy;
-        } else {
-            logger.debug("Remote fallback is disabled, returning null");
-            return null;
-        }
-    }
-    
-    // Legacy FallbackProxy binding for backward compatibility
-    @Provides
-    @Singleton
-    static FallbackProxy provideFallbackProxy(
-            FallbackConfig fallbackConfig,
-            @Nullable GrpcFallbackProxy grpcFallbackProxy,
-            @Nullable LocalFallbackProxy localFallbackProxy,
-            NoOpFallbackProxy noOpFallbackProxy) {
-        
-        // Prefer remote fallback for backward compatibility
-        if (fallbackConfig.isRemoteEnabled() && grpcFallbackProxy != null) {
-            logger.info("Using GrpcFallbackProxy for FallbackProxy interface");
-            return grpcFallbackProxy;
-        } else if (fallbackConfig.isLocalEnabled() && localFallbackProxy != null) {
-            logger.info("Using LocalFallbackProxy for FallbackProxy interface");
-            return localFallbackProxy;
+            RemoteFallbackProxyImpl remoteFallbackProxyImpl,
+            NoOpFallbackProxy noOpFallbackProxy
+    ) {
+        if (fallbackConfig.isRemoteEnabled() && remoteFallbackProxyImpl != null) {
+            logger.info("Using RemoteFallbackProxyImpl for FallbackProxy interface");
+            return remoteFallbackProxyImpl;
         } else {
             logger.info("No fallback enabled, using NoOpFallbackProxy");
             return noOpFallbackProxy;

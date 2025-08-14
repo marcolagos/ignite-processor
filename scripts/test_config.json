@@ -27,14 +27,14 @@
       "patterns": [
         "data/pdf/*.pdf"
       ],
-      "enabled": false
+      "enabled": true
     },
     {
       "name": "DOCX Test",
       "patterns": [
         "data/docx/*.docx"
       ],
-      "enabled": false
+      "enabled": true
     },
     {
       "name": "Text Test",

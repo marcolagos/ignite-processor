@@ -4,6 +4,7 @@ import com.company.fulcrum.proto.common.JobRequest;
 import com.company.fulcrum.proto.common.JobResponse;
 import com.company.fulcrum.proto.ignite.IgniteProcessorGrpc;
 import com.ignite.processor.config.FallbackConfig;
+import com.ignite.processor.interfaces.RemoteFallbackProxy;
 import io.grpc.ClientInterceptor;
 import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
@@ -17,13 +18,13 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 @Singleton
-public class GrpcFallbackProxy implements FallbackProxy {
+public class RemoteFallbackProxyImpl implements RemoteFallbackProxy {
 
     public interface JobRequestBuilder {
         JobRequest build(JobRequest originalRequest);
     }
 
-    private static final Logger logger = LoggerFactory.getLogger(GrpcFallbackProxy.class);
+    private static final Logger logger = LoggerFactory.getLogger(RemoteFallbackProxyImpl.class);
 
     private final JobRequestBuilder jobRequestBuilder;
     private final FallbackConfig fallbackConfig;
@@ -31,7 +32,7 @@ public class GrpcFallbackProxy implements FallbackProxy {
     private final IgniteProcessorGrpc.IgniteProcessorBlockingStub blockingStub;
 
     @Inject
-    public GrpcFallbackProxy(
+    public RemoteFallbackProxyImpl(
             @Nullable JobRequestBuilder jobRequestBuilder, 
             FallbackConfig fallbackConfig,
             List<ClientInterceptor> clientInterceptors) {

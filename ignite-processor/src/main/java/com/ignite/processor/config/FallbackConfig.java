@@ -1,5 +1,6 @@
 package com.ignite.processor.config;
 
+import com.ignite.processor.interfaces.BaseConfig;
 import lombok.Getter;
 import lombok.Setter;
 import java.util.Map;

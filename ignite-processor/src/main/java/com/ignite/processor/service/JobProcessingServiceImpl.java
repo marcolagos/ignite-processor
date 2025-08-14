@@ -2,9 +2,8 @@ package com.ignite.processor.service;
 
 import com.ignite.processor.common.Job;
 import com.ignite.processor.config.FallbackConfig;
-import com.ignite.processor.fallback.FallbackProxy;
-import com.ignite.processor.fallback.LocalFallbackProxy;
-import com.ignite.processor.fallback.GrpcFallbackProxy;
+import com.ignite.processor.interfaces.LocalFallbackProxy;
+import com.ignite.processor.interfaces.RemoteFallbackProxy;
 import com.ignite.processor.interfaces.FileProvider;
 import com.ignite.processor.interfaces.FileParserService;
 import com.ignite.processor.interfaces.JobProcessingService;
@@ -13,7 +12,6 @@ import org.slf4j.LoggerFactory;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
-import javax.annotation.Nullable;
 import java.util.concurrent.CompletionException;
 
 @Singleton
@@ -25,15 +23,15 @@ public class JobProcessingServiceImpl implements JobProcessingService {
     private final FileParserService fileParserService;
     private final FallbackConfig fallbackConfig;
     private final LocalFallbackProxy localFallbackProxy;
-    private final GrpcFallbackProxy remoteFallbackProxy;
+    private final RemoteFallbackProxy remoteFallbackProxy;
 
     @Inject
     public JobProcessingServiceImpl(
             FileProvider fileProvider,
             FileParserService fileParserService,
             FallbackConfig fallbackConfig,
-            @Nullable LocalFallbackProxy localFallbackProxy,
-            @Nullable GrpcFallbackProxy remoteFallbackProxy) {
+            LocalFallbackProxy localFallbackProxy,
+            RemoteFallbackProxy remoteFallbackProxy) {
         this.fileProvider = fileProvider;
         this.fileParserService = fileParserService;
         this.fallbackConfig = fallbackConfig;
@@ -54,7 +52,7 @@ public class JobProcessingServiceImpl implements JobProcessingService {
                 logger.info("Text extraction below threshold ({} chars < {}), trying fallbacks",
                         job.getText().length(), fallbackConfig.getMinTextThreshold());
 
-                if (fallbackConfig.isLocalEnabled() && localFallbackProxy != null) {
+                if (fallbackConfig.isLocalEnabled()) {
                     try {
                         logger.debug("Attempting local fallback for job {}", job.getJobRequest().getJobId());
                         String localText = localFallbackProxy.forward(job.getJobRequest());
@@ -73,7 +71,7 @@ public class JobProcessingServiceImpl implements JobProcessingService {
                     }
                 }
                 
-                if (shouldUseFallback(job) && fallbackConfig.isRemoteEnabled() && remoteFallbackProxy != null) {
+                if (shouldUseFallback(job) && fallbackConfig.isRemoteEnabled()) {
                     try {
                         logger.debug("Attempting remote fallback for job {}", job.getJobRequest().getJobId());
                         String remoteText = remoteFallbackProxy.forward(job.getJobRequest());

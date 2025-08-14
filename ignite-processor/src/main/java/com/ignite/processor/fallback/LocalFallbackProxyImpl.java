@@ -4,28 +4,29 @@ import com.company.fulcrum.proto.common.JobRequest;
 import com.ignite.processor.config.FallbackConfig;
 import com.ignite.processor.interfaces.FileParser;
 import com.ignite.processor.interfaces.FileProvider;
+import com.ignite.processor.interfaces.LocalFallbackProxy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import javax.inject.Inject;
-import javax.inject.Singleton;
 import javax.inject.Named;
-import javax.annotation.Nullable;
+import javax.inject.Singleton;
 
 @Singleton
-public class LocalFallbackProxy implements FallbackProxy {
+public class LocalFallbackProxyImpl implements LocalFallbackProxy {
     
-    private static final Logger logger = LoggerFactory.getLogger(LocalFallbackProxy.class);
+    private static final Logger logger = LoggerFactory.getLogger(LocalFallbackProxyImpl.class);
     
     private final FallbackConfig fallbackConfig;
     private final FileProvider fileProvider;
     private final FileParser localParser;
     
     @Inject
-    public LocalFallbackProxy(
+    public LocalFallbackProxyImpl(
             FallbackConfig fallbackConfig,
             FileProvider fileProvider,
-            @Nullable @Named("llama") FileParser localParser) {
+            @Named("fallback") FileParser localParser
+    ) {
         this.fallbackConfig = fallbackConfig;
         this.fileProvider = fileProvider;
         this.localParser = localParser;
@@ -49,10 +50,10 @@ public class LocalFallbackProxy implements FallbackProxy {
         
         try {
             logger.info("Processing job {} with local fallback parser", originalRequest.getJobId());
-            
+
             // Download file data
             byte[] fileData = downloadFile(originalRequest);
-            
+
             // Parse with local parser
             String extractedText = localParser.parse(fileData);
             
@@ -81,7 +82,6 @@ public class LocalFallbackProxy implements FallbackProxy {
     
     @Override
     public void shutdown() {
-        // No resources to clean up for local processing
-        logger.debug("LocalFallbackProxy shutdown");
+        logger.debug("LocalFallbackProxyImpl shutdown");
     }
 }

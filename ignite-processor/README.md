@@ -1,4 +1,4 @@
 # parser-service
 
-- each file should use lowest level app config object
-- 
+- wrap the downloaded bytes into a singleton wrapper
+- local fallback proxy should not re-download the bytes but be given a singleton wrapper provider

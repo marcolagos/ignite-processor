@@ -7,7 +7,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 @Singleton
-public class OcrJobRequestBuilder implements GrpcFallbackProxy.JobRequestBuilder {
+public class OcrJobRequestBuilder implements RemoteFallbackProxyImpl.JobRequestBuilder {
 
     @Inject
     public OcrJobRequestBuilder() {}
@@ -15,7 +15,7 @@ public class OcrJobRequestBuilder implements GrpcFallbackProxy.JobRequestBuilder
     @Override
     public JobRequest build(JobRequest originalRequest) {
         return JobRequest.newBuilder(originalRequest)
-                .setFileType(FileType.OCR)
+                .setFileType(FileType.IMAGE)
                 .build();
     }
 }
