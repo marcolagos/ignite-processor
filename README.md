@@ -25,6 +25,8 @@ The OCR mode is enabled by setting the environment variable `OCR_MODE=true`
 ```bash
 mvn clean package
 java -jar ./ignite-processor/target/ignite-processor-1.0.0-SNAPSHOT.jar
+# OR
+mvn clean package -DskipTests && docker-compose down && docker-compose build && docker-compose up -d
 ```
 
 3. Test the service by editing `test_config.json` and running `test_ignite.py`
