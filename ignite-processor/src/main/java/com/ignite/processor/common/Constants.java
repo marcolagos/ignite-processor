@@ -3,7 +3,9 @@ package com.ignite.processor.common;
 import io.grpc.Metadata;
 
 public final class Constants {
-    
+
+
+
     private Constants() {}
 
     public static final Metadata.Key<String> GRPC_TRACE_ID_KEY =
@@ -24,9 +26,11 @@ public final class Constants {
     public static final String CLIENT_INTERCEPTOR_SUFFIX = "ClientInterceptor";
     public static final String REQUEST_BUILDER_SUFFIX = "JobRequestBuilder";
 
+    // TODO: Review multipliers
     public static final double PDF_MULTIPLIER = 10.0;
     public static final double DOCX_MULTIPLIER = 5.0;
     public static final double TXT_MULTIPLIER = 1.5;
+    public static final double IMAGE_MULTIPLIER = 10.0;
     public static final double DEFAULT_MULTIPLIER = 2.0;
     
     // OCR Parser Constants

@@ -36,6 +36,7 @@ public class Job {
             case PDF -> Constants.PDF_MULTIPLIER;
             case DOCX -> Constants.DOCX_MULTIPLIER;
             case TXT -> Constants.TXT_MULTIPLIER;
+            case IMAGE -> Constants.IMAGE_MULTIPLIER;
             default -> Constants.DEFAULT_MULTIPLIER;
         };
         this.estimatedMemoryUsage = (long) (fileSize * multiplier);
