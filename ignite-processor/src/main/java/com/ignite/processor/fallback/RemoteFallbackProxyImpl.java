@@ -1,8 +1,8 @@
 package com.ignite.processor.fallback;
 
-import com.company.fulcrum.proto.common.JobRequest;
-import com.company.fulcrum.proto.common.JobResponse;
-import com.company.fulcrum.proto.ignite.IgniteProcessorGrpc;
+import com.company.denarro.proto.common.JobRequest;
+import com.company.denarro.proto.common.JobResponse;
+import com.company.denarro.proto.ignite.IgniteProcessorGrpc;
 import com.ignite.processor.config.FallbackConfig;
 import com.ignite.processor.interfaces.RemoteFallbackProxy;
 import io.grpc.ClientInterceptor;

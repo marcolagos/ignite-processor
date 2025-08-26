@@ -1,8 +1,8 @@
 package com.ignite.processor.grpc;
 
-import com.company.fulcrum.proto.common.JobRequest;
-import com.company.fulcrum.proto.common.JobResponse;
-import com.company.fulcrum.proto.ignite.IgniteProcessorGrpc;
+import com.company.denarro.proto.common.JobRequest;
+import com.company.denarro.proto.common.JobResponse;
+import com.company.denarro.proto.ignite.IgniteProcessorGrpc;
 import com.ignite.processor.common.Job;
 import com.ignite.processor.config.JobConfig;
 import com.ignite.processor.interfaces.JobOrchestrationService;

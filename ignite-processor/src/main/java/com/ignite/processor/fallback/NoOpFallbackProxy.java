@@ -1,6 +1,6 @@
 package com.ignite.processor.fallback;
 
-import com.company.fulcrum.proto.common.JobRequest;
+import com.company.denarro.proto.common.JobRequest;
 import com.ignite.processor.interfaces.LocalFallbackProxy;
 import com.ignite.processor.interfaces.RemoteFallbackProxy;
 import org.slf4j.Logger;

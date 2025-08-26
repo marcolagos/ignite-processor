@@ -6,7 +6,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>com.company.fulcrum</groupId>
+        <groupId>com.company.denarro</groupId>
         <artifactId>ignite-processor-parent</artifactId>
         <version>1.0.0-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
@@ -80,10 +80,10 @@
             <artifactId>grpc-services</artifactId>
         </dependency>
 
-        <!-- Fulcrum Proto -->
+        <!-- Denarro Proto -->
         <dependency>
-            <groupId>com.company.fulcrum</groupId>
-            <artifactId>fulcrum-proto</artifactId>
+            <groupId>com.company.denarro</groupId>
+            <artifactId>denarro-proto</artifactId>
         </dependency>
 
         <!-- AWS SDK -->

@@ -1,6 +1,6 @@
 package com.ignite.processor.fallback;
 
-import com.company.fulcrum.proto.common.JobRequest;
+import com.company.denarro.proto.common.JobRequest;
 import com.ignite.processor.config.FallbackConfig;
 import com.ignite.processor.interfaces.FileParser;
 import com.ignite.processor.interfaces.LocalFallbackProxy;

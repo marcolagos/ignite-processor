@@ -1,6 +1,6 @@
 package com.ignite.processor.interfaces;
 
-import com.company.fulcrum.proto.common.JobRequest;
+import com.company.denarro.proto.common.JobRequest;
 import com.ignite.processor.common.Job;
 
 import java.util.concurrent.CompletableFuture;

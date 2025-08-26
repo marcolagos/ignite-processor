@@ -1,6 +1,6 @@
 package com.ignite.processor.service;
 
-import com.company.fulcrum.proto.common.FileType;
+import com.company.denarro.proto.common.FileType;
 import com.ignite.processor.interfaces.FileParser;
 import com.ignite.processor.interfaces.FileParserService;
 import com.ignite.processor.qualifier.CpuExecutor;

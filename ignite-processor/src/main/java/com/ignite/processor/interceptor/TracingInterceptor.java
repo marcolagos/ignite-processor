@@ -34,7 +34,7 @@ public class TracingInterceptor implements ServerInterceptor {
         );
         traceContext.applyToMdc();
 
-        // outgoing responses from fulcrum parser
+        // outgoing responses from denarro parser
         ServerCall<ReqT, RespT> tracedCall = new ForwardingServerCall.SimpleForwardingServerCall<>(call) {
             @Override
             public void sendHeaders(Metadata responseHeaders) {

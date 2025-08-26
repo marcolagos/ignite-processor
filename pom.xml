@@ -4,12 +4,12 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
          http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>com.company.fulcrum</groupId>
+    <groupId>com.company.denarro</groupId>
     <artifactId>ignite-processor-parent</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <packaging>pom</packaging>
-    <name>Fulcrum Parser Parent</name>
-    <description>Parent POM for Fulcrum Parser</description>
+    <name>Denarro Parser Parent</name>
+    <description>Parent POM for Denarro Parser</description>
 
     <properties>
         <java.version>21</java.version>
@@ -39,8 +39,8 @@
         <!-- JSON processing -->
         <jackson.version>2.19.2</jackson.version>
 
-        <!-- Fulcrum Proto dependency placeholder -->
-        <fulcrum-proto.version>2.0.4</fulcrum-proto.version>
+        <!-- Denarro Proto dependency placeholder -->
+        <denarro-proto.version>3.0.0</denarro-proto.version>
 
         <!-- Testing versions -->
         <assertj.version>3.26.3</assertj.version>
@@ -232,11 +232,11 @@
                 <version>${tess4j.version}</version>
             </dependency>
 
-            <!-- Fulcrum Proto -->
+            <!-- Denarro Proto -->
             <dependency>
-                <groupId>com.company.fulcrum</groupId>
-                <artifactId>fulcrum-proto</artifactId>
-                <version>${fulcrum-proto.version}</version>
+                <groupId>com.company.denarro</groupId>
+                <artifactId>denarro-proto</artifactId>
+                <version>${denarro-proto.version}</version>
             </dependency>
 
             <dependency>
@@ -349,10 +349,10 @@
             </snapshots>
         </repository>
 
-        <!-- GitHub Packages for fulcrum-proto -->
+        <!-- GitHub Packages for denarro-proto -->
         <repository>
             <id>github</id>
-            <url>https://maven.pkg.github.com/MSMM-AITools/fulcrum-proto</url>
+            <url>https://maven.pkg.github.com/Denarro/denarro-proto</url>
             <releases>
                 <enabled>true</enabled>
             </releases>
@@ -366,7 +366,7 @@
         <repository>
             <id>github</id>
             <name>GitHub Packages</name>
-            <url>https://maven.pkg.github.com/MSMM-AITools/fulcrum-parser</url>
+            <url>https://maven.pkg.github.com/Denarro/denarro-parser</url>
         </repository>
     </distributionManagement>
 

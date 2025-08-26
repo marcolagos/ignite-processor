@@ -1,6 +1,6 @@
 package com.ignite.processor.common;
 
-import com.company.fulcrum.proto.common.JobRequest;
+import com.company.denarro.proto.common.JobRequest;
 import lombok.Getter;
 import lombok.Setter;
 

@@ -1,6 +1,6 @@
 package com.ignite.processor.service;
 
-import com.company.fulcrum.proto.common.JobRequest;
+import com.company.denarro.proto.common.JobRequest;
 import com.ignite.processor.common.Job;
 import com.ignite.processor.config.JobConfig;
 import com.ignite.processor.interfaces.JobOrchestrationService;

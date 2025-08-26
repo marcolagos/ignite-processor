@@ -1,6 +1,6 @@
 package com.ignite.processor.parser;
 
-import com.company.fulcrum.proto.common.FileType;
+import com.company.denarro.proto.common.FileType;
 import com.ignite.processor.interfaces.FileParser;
 import com.ignite.processor.common.Constants;
 import com.ignite.processor.parser.helper.PythonExecutor;

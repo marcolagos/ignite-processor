@@ -1,7 +1,7 @@
 package com.ignite.processor.fallback;
 
-import com.company.fulcrum.proto.common.FileType;
-import com.company.fulcrum.proto.common.JobRequest;
+import com.company.denarro.proto.common.FileType;
+import com.company.denarro.proto.common.JobRequest;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;

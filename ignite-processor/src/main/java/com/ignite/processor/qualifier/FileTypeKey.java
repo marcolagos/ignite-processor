@@ -1,6 +1,6 @@
 package com.ignite.processor.qualifier;
 
-import com.company.fulcrum.proto.common.FileType;
+import com.company.denarro.proto.common.FileType;
 import dagger.MapKey;
 
 @SuppressWarnings("unused")
