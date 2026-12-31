@@ -1,38 +1,43 @@
 # Ignite Processor
 
-Concurrent gRPC Server with job orchestration and text extraction. This service can be deployed in two different text-extraction modes: 
-- Text-based (default)
-- OCR-based
+A small Java 21 library that runs jobs on virtual threads within a memory and CPU budget. You say what each job needs, and it starts only when that fits. It has no runtime dependencies.
 
-The OCR mode is enabled by setting the environment variable `OCR_MODE=true`
+```java
+try (JobProcessor processor = JobProcessor.builder()
+        .memoryBytes(512L * 1024 * 1024)
+        .cpus(4)
+        .jobTimeout(Duration.ofMinutes(5))
+        .build()) {
 
-### Local Development
+    CompletableFuture<String> text =
+            processor.submit(() -> parse(file), Resources.of(10 * file.length(), 1));
 
-1. Create a token that has Github Packages read permissions to use internal dependencies from GitHub Packages:
-```xml
-<!-- ~/.m2/settings.xml -->
-<settings>
-  <servers>
-    <server>
-      <id>github</id>
-      <username>GITHUB_USERNAME</username>
-      <password>GITHUB_TOKEN</password>
-    </server>
-  </servers>
-</settings>
+    CompletableFuture<byte[]> page =
+            processor.submit(() -> download(url), Resources.of(1_000_000, 0)); // waits on I/O, so 0 CPUs
+}
 ```
-2. Run `./scripts/start-ignite.sh` and resolve any missing prerequisites to run locally:
+
+`JobProcessor.create()` uses the heap that is free at that moment and every available core.
+
+## How it works
+
+1. `submit` puts the job in a queue and returns a `CompletableFuture`.
+2. One dispatcher thread takes jobs in order and waits until the next one fits in the budget.
+3. The job runs on its own virtual thread, then gives its memory and CPU back.
+
+## Good to know
+
+- **Budgets use your estimates.** The library does not measure or cap what a job really uses.
+- **Jobs start in order.** A large job at the front holds back smaller ones, so it is never starved.
+- **Oversized jobs fail at once.** `submit` throws if a job needs more than the whole budget.
+- **Cancelling and timeouts interrupt the job.** Its resources stay reserved until it really stops, so code that ignores interrupts keeps holding them.
+- **`close()` waits** for queued and running jobs. `shutdownNow()` cancels them.
+- **CPU-heavy jobs share cores with other virtual threads.** If your app needs those to stay responsive, set `cpus` below the core count.
+
+## Build
+
+Requires Java 21 and Maven.
+
 ```bash
-# Option 1: Run directly on your machine
-mvn clean package
-java -jar ./ignite-processor/target/ignite-processor-1.0.0-SNAPSHOT.jar
-# Option 2: Run via docker
-./scripts/start-ignite.sh
-# or
-mvn clean package -DskipTests && docker-compose down && docker-compose build && docker-compose up -d
-```
-
-3. Test the service by editing `test_config.json` and running `test_ignite.py`
-```
-python3 scripts/test_ignite.py
+mvn verify
 ```
